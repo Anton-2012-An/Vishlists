@@ -100,7 +100,6 @@ async function mutateBin(binId, fn){
   await apiPut(binId, next);
   return next;
 }
-// нормализация корзины с данными
 function normData(obj){
   if(!obj.users || typeof obj.users !== "object" || Array.isArray(obj.users)) obj.users = {};
   return obj;
@@ -120,9 +119,10 @@ async function getUserData(userId){
   return normUser(root.users[userId] || {});
 }
 
-// ================== СЕССИЯ ==================
-function getSession(){ try{ return JSON.parse(localStorage.getItem("wl_session")||"null"); }catch{ return null; } }
-function setSession(s){ if(s) localStorage.setItem("wl_session", JSON.stringify(s)); else localStorage.removeItem("wl_session"); }
+// ================== СЕССИЯ (АВТОВХОД) ==================
+const SESSION_KEY = "wl_session";
+function getSession(){ try{ return JSON.parse(localStorage.getItem(SESSION_KEY)||"null"); }catch{ return null; } }
+function setSession(s){ if(s) localStorage.setItem(SESSION_KEY, JSON.stringify(s)); else localStorage.removeItem(SESSION_KEY); }
 
 // ================== РОУТЕР ==================
 let state = { page:"login", params:{} };
@@ -131,14 +131,15 @@ function go(page, params={}){ state={page, params}; render(); window.scrollTo(0,
 function render(){
   const app = $("app");
   const s = getSession();
-  if(!s){ app.innerHTML = viewLogin(); bindLogin(); return; }
+  if(!s){ state.page="login"; app.innerHTML = viewLogin(); bindLogin(); return; }
+  if(state.page==="login") state.page = "home";
   switch(state.page){
     case "home": app.innerHTML = viewHome(s); bindHome(s); break;
     case "wishlist": app.innerHTML = viewWishlist(s); bindWishlist(s); break;
     case "share": app.innerHTML = viewShare(s); bindShare(s); break;
     case "inbox": app.innerHTML = viewInbox(s); bindInbox(s); break;
     case "admin": app.innerHTML = viewAdmin(s); bindAdmin(s); break;
-    default: go("home");
+    default: state.page = "home"; app.innerHTML = viewHome(s); bindHome(s);
   }
 }
 
@@ -321,7 +322,6 @@ async function loadWishlist(s){
     const l = data.wishlists.find(x=>x.wishlistId===id);
     const wrap = $("wlWrap");
     if(!l){ wrap.innerHTML='<div class="muted">Не найдено</div>'; return; }
-    // отметка просмотра
     mutateBin(BIN_DATA, obj=>{ normData(obj);
       const u = obj.users[s.userId]; if(!u) return obj;
       const wl=u.wishlists.find(x=>x.wishlistId===id);
@@ -582,9 +582,7 @@ function bindAdmin(s){
 // ================== СТАРТ ==================
 (async function init(){
   try{
-    // нормализуем корзину данных
     await mutateBin(BIN_DATA, obj=>{ normData(obj); return obj; });
-    // создаём админа, если его нет
     await mutateBin(BIN_USERS, obj=>{
       obj.users = obj.users || [];
       if(!obj.users.some(u=>u.role==="admin")){
@@ -593,6 +591,26 @@ function bindAdmin(s){
       return obj;
     });
   }catch(e){ console.warn("init:", e.message); }
+
+  // ---- АВТОВХОД ----
+  const s = getSession();
+  if(s){
+    try{
+      const users = (await apiGet(BIN_USERS)).users || [];
+      const u = users.find(x=>x.userId===s.userId);
+      if(u){
+        setSession({ userId:u.userId, nickname:u.nickname, role:u.role });
+        state.page = "home";
+      }else{
+        setSession(null);
+        state.page = "login";
+      }
+    }catch(e){
+      state.page = "home";
+    }
+  }else{
+    state.page = "login";
+  }
   render();
 })();
 </script>
