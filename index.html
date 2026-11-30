@@ -53,6 +53,7 @@
   .suggest div{padding:10px 12px;cursor:pointer;border-bottom:1px solid var(--border)}
   .suggest div:last-child{border-bottom:none}
   .suggest div:active{background:#f0f0f5}
+  .admin-box{margin-top:8px;padding:8px;background:#f5f5f7;border-radius:8px}
   @media (max-width:400px){ .app{padding:8px} h1{font-size:20px} }
 </style>
 </head>
@@ -138,6 +139,7 @@ function render(){
     case "wishlist": app.innerHTML = viewWishlist(s); bindWishlist(s); break;
     case "share": app.innerHTML = viewShare(s); bindShare(s); break;
     case "inbox": app.innerHTML = viewInbox(s); bindInbox(s); break;
+    case "notifications": app.innerHTML = viewNotifications(s); bindNotifications(s); break;
     case "admin": app.innerHTML = viewAdmin(s); bindAdmin(s); break;
     default: state.page = "home"; app.innerHTML = viewHome(s); bindHome(s);
   }
@@ -226,6 +228,7 @@ function viewHome(s){
     <button class="active" id="tabMy">Мои</button>
     <button id="tabInbox">Полученные</button>
     <button id="tabSent">Отправленные</button>
+    <button id="tabNotif">Уведомления</button>
     ${s.role==="admin" ? '<button id="tabAdmin">Админ</button>' : ''}
   </div>
   <div class="card">
@@ -280,6 +283,7 @@ function bindHome(s){
   $("myId").onclick = ()=>{ navigator.clipboard?.writeText(s.userId); toast("ID скопирован"); };
   $("tabInbox").onclick = ()=>go("inbox",{tab:"received"});
   $("tabSent").onclick = ()=>go("inbox",{tab:"sent"});
+  $("tabNotif").onclick = ()=>go("notifications");
   if(s.role==="admin" && $("tabAdmin")) $("tabAdmin").onclick = ()=>go("admin");
   $("btnCreate").onclick = async ()=>{
     const title=$("newTitle").value.trim(), note=$("newNote").value.trim();
@@ -317,16 +321,50 @@ function viewWishlist(s){
 }
 async function loadWishlist(s){
   const id = state.params.id;
+  const ownerId = state.params.owner || s.userId;
+  const isOwn = ownerId === s.userId;
+  const isAdminViewing = s.role === "admin" && !isOwn;
   try{
-    const data = await getUserData(s.userId);
-    const l = data.wishlists.find(x=>x.wishlistId===id);
+    const root = await getDataRoot();
+    const ownerData = normUser(root.users[ownerId] || {});
+    const l = ownerData.wishlists.find(x=>x.wishlistId===id);
     const wrap = $("wlWrap");
     if(!l){ wrap.innerHTML='<div class="muted">Не найдено</div>'; return; }
-    mutateBin(BIN_DATA, obj=>{ normData(obj);
-      const u = obj.users[s.userId]; if(!u) return obj;
-      const wl=u.wishlists.find(x=>x.wishlistId===id);
-      if(wl) wl.lastViewedAt=nowISO(); return obj; }).catch(()=>{});
+
+    if(isOwn){
+      mutateBin(BIN_DATA, obj=>{ normData(obj);
+        const u = obj.users[s.userId]; if(!u) return obj;
+        const wl=u.wishlists.find(x=>x.wishlistId===id);
+        if(wl) wl.lastViewedAt=nowISO(); return obj; }).catch(()=>{});
+    }
+
     const items = (l.items||[]).filter(i=>!i.deleted);
+
+    if(isAdminViewing){
+      wrap.innerHTML = `
+        <div class="card">
+          <h2>${esc(l.title)} <span class="badge">чужой</span></h2>
+          ${l.note?`<div class="muted">${esc(l.note)}</div>`:''}
+          <div class="muted">ID: ${esc(l.wishlistId)} • владелец: ${esc(ownerId)}</div>
+          <div class="muted">Создан: ${fmtDate(l.createdAt)} • изменён: ${fmtDate(l.updatedAt)}</div>
+        </div>
+        <div class="card">
+          <h2>Позиции (${items.length})</h2>
+          ${items.length? items.map(i=>`
+            <div class="item-row ${i.done?'done':''}">
+              <div style="flex:1;min-width:0">
+                <div class="item-title">${esc(i.title)} <span class="badge">${i.type==="wish"?"пожелание":"предмет"}</span></div>
+                ${i.category?`<div class="item-meta">Категория: ${esc(i.category)}</div>`:''}
+                ${i.wbArticle?`<div class="item-meta">WB: ${esc(i.wbArticle)}</div>`:''}
+                ${i.ozonArticle?`<div class="item-meta">Ozon: ${esc(i.ozonArticle)}</div>`:''}
+                ${i.note?`<div class="item-meta">${esc(i.note)}</div>`:''}
+              </div>
+            </div>`).join("") : '<div class="muted">Пусто</div>'}
+        </div>`;
+      $("btnBack").onclick = ()=>go("admin");
+      return;
+    }
+
     wrap.innerHTML = `
       <div class="card">
         <h2>${esc(l.title)}</h2>
@@ -543,6 +581,35 @@ function bindInbox(s){
   loadInbox(s);
 }
 
+// ================== УВЕДОМЛЕНИЯ ==================
+function viewNotifications(s){
+  return `
+  <div class="row" style="margin-bottom:8px">
+    <button class="small secondary" id="btnBack" style="width:auto">← Назад</button>
+  </div>
+  <h1>Уведомления</h1>
+  <div id="notifWrap"><div class="muted">Загрузка…</div></div>`;
+}
+async function loadNotifications(s){
+  try{
+    const d = await getUserData(s.userId);
+    const wrap = $("notifWrap");
+    if(!wrap) return;
+    const list = d.notifications || [];
+    if(!list.length){ wrap.innerHTML = '<div class="muted">Уведомлений нет</div>'; return; }
+    wrap.innerHTML = list.slice().reverse().map(n=>`
+      <div class="card">
+        <div class="item-title">${esc(n.type||"уведомление")}</div>
+        <div class="item-meta">${esc(n.fromNickname||"")} • ${fmtDate(n.at)}</div>
+        ${n.wishlistTitle?`<div class="item-meta">Виш-лист: ${esc(n.wishlistTitle)}</div>`:''}
+      </div>`).join("");
+  }catch(e){ if($("notifWrap")) $("notifWrap").innerHTML='<div class="muted">Ошибка: '+esc(e.message)+'</div>'; }
+}
+function bindNotifications(s){
+  $("btnBack").onclick = ()=>go("home");
+  loadNotifications(s);
+}
+
 // ================== АДМИН ==================
 function viewAdmin(s){
   return `
@@ -564,14 +631,31 @@ async function loadAdmin(s){
       return `<div class="card">
         <div class="item-title">${esc(u.nickname)} <span class="badge">${u.role}</span></div>
         <div class="item-meta">ID: ${esc(u.userId)} • создан ${fmtDate(u.createdAt)}</div>
-        <div class="item-meta">Виш-листов: ${lists.length} • отправлено: ${d.sentShares.length} • получено: ${d.receivedShares.length}</div>
-        ${lists.map(l=>`
-          <div style="margin-top:6px;padding:6px;background:#f5f5f7;border-radius:8px">
+        <div class="item-meta">Виш-листов: ${lists.length} • отправлено: ${d.sentShares.length} • получено: ${d.receivedShares.length} • уведомлений: ${d.notifications.length}</div>
+        ${lists.map(l=>{
+          const items = (l.items||[]).filter(i=>!i.deleted);
+          return `<div class="admin-box">
             <div class="item-title">${l.deleted?"🗑 ":""}${esc(l.title)}</div>
-            <div class="item-meta">${esc(l.wishlistId)} • позиций: ${(l.items||[]).filter(i=>!i.deleted).length}</div>
-          </div>`).join("")}
+            <div class="item-meta">${esc(l.wishlistId)} • создан ${fmtDate(l.createdAt)} • изменён ${fmtDate(l.updatedAt)} • позиций: ${items.length}</div>
+            ${l.note?`<div class="item-meta">Пометка: ${esc(l.note)}</div>`:''}
+            ${items.length ? items.map(i=>`
+              <div class="item-row ${i.done?'done':''}" style="padding:6px 0">
+                <div style="flex:1;min-width:0">
+                  <div class="item-title" style="font-size:14px">${i.done?'✓ ':''}${esc(i.title)} <span class="badge">${i.type==="wish"?"пожелание":"предмет"}</span></div>
+                  ${i.category?`<div class="item-meta">Категория: ${esc(i.category)}</div>`:''}
+                  ${i.wbArticle?`<div class="item-meta">WB: ${esc(i.wbArticle)}</div>`:''}
+                  ${i.ozonArticle?`<div class="item-meta">Ozon: ${esc(i.ozonArticle)}</div>`:''}
+                  ${i.note?`<div class="item-meta">${esc(i.note)}</div>`:''}
+                </div>
+              </div>`).join("") : '<div class="muted">Позиций нет</div>'}
+            <button class="small secondary" data-admin-open="${l.wishlistId}" data-owner="${u.userId}">Открыть</button>
+          </div>`;
+        }).join("")}
       </div>`;
     }).join("");
+    wrap.querySelectorAll("[data-admin-open]").forEach(b=>b.onclick=()=>{
+      go("wishlist",{ id:b.dataset.adminOpen, owner:b.dataset.owner });
+    });
   }catch(e){ if($("adminWrap")) $("adminWrap").innerHTML='<div class="muted">Ошибка: '+esc(e.message)+'</div>'; }
 }
 function bindAdmin(s){
@@ -592,7 +676,6 @@ function bindAdmin(s){
     });
   }catch(e){ console.warn("init:", e.message); }
 
-  // ---- АВТОВХОД ----
   const s = getSession();
   if(s){
     try{
