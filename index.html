@@ -1,2091 +1,617 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AD — Сервисы</title>
-    <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
-    <style>
-        *{margin:0;padding:0;box-sizing:border-box}body{font-family:'Inter',sans-serif;background:linear-gradient(135deg,#f5f7fb,#e8ecf4,#dce2ec);color:#1a1a1e;min-height:100vh}.container{max-width:1400px;margin:0 auto;padding:1.5rem}.auth-page{display:flex;justify-content:center;align-items:center;min-height:100vh;background:linear-gradient(135deg,#1a1a1e,#2d2d35);padding:1.5rem;position:relative;overflow:hidden}.auth-page::before{content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:radial-gradient(ellipse at center,rgba(184,150,46,0.05),transparent 70%);animation:rotateBg 20s linear infinite}@keyframes rotateBg{0%{transform:rotate(0)}100%{transform:rotate(360deg)}}.auth-box{background:rgba(255,255,255,0.95);backdrop-filter:blur(20px);border-radius:40px;padding:3rem;max-width:500px;width:100%;box-shadow:0 40px 80px rgba(0,0,0,0.3);position:relative;z-index:1}.auth-box .logo{font-size:2.8rem;font-weight:300;text-align:center;margin-bottom:.5rem}.auth-box .logo span{background:linear-gradient(135deg,#b8962e,#d4af37);-webkit-background-clip:text;-webkit-text-fill-color:transparent;font-weight:400}.auth-box .subtitle{text-align:center;color:#8b97a8;font-size:.9rem;margin-bottom:2rem}.auth-tabs{display:flex;gap:0;margin-bottom:2rem;border-radius:60px;overflow:hidden;border:1px solid #e2e8f0}.auth-tabs button{flex:1;padding:.7rem;border:none;background:rgba(255,255,255,0.8);cursor:pointer;font-size:.95rem;font-weight:500;transition:all .3s ease;color:#8b97a8}.auth-tabs button.active{background:linear-gradient(135deg,#b8962e,#d4af37);color:#fff;box-shadow:0 4px 15px rgba(184,150,46,0.2)}.auth-tabs button:hover:not(.active){background:#f0f2f5}.auth-form{display:none}.auth-form.active{display:block;animation:fadeIn .3s ease}@keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}.form-group{margin-bottom:1rem}.form-group label{display:block;font-size:.85rem;font-weight:500;color:#4b5563;margin-bottom:4px}.form-group input,.form-group textarea,.form-group select{width:100%;padding:.6rem 1rem;border:1px solid #e2e8f0;border-radius:14px;font-size:.9rem;background:rgba(255,255,255,0.8);transition:all .3s ease;font-family:inherit}.form-group textarea{min-height:80px;resize:vertical}.form-group input:focus,.form-group textarea:focus,.form-group select:focus{outline:none;border-color:#d4af37;box-shadow:0 0 0 4px rgba(212,175,55,0.06)}.checkbox-group{display:flex;flex-wrap:wrap;gap:8px;padding-top:4px}.checkbox-group label{display:flex;align-items:center;gap:5px;font-size:.85rem;font-weight:400;color:#2d3748;cursor:pointer}.checkbox-group input[type=checkbox]{width:16px;height:16px;accent-color:#b8962e;cursor:pointer}.btn-auth{width:100%;padding:.8rem;border:none;border-radius:60px;background:linear-gradient(135deg,#1a1a1e,#2d2d35);color:#fff;font-size:1rem;font-weight:500;cursor:pointer;transition:all .3s cubic-bezier(.34,1.56,.64,1);margin-top:.5rem;box-shadow:0 4px 15px rgba(0,0,0,0.1)}.btn-auth:hover{background:linear-gradient(135deg,#b8962e,#d4af37);transform:translateY(-3px) scale(1.02);box-shadow:0 8px 30px rgba(184,150,46,0.3)}.auth-error{color:#a14f4f;font-size:.9rem;text-align:center;margin-top:.5rem;display:none}.auth-error.show{display:block}.remember-me{display:flex;align-items:center;gap:8px;margin-top:.5rem}.remember-me input[type=checkbox]{width:18px;height:18px;accent-color:#b8962e;cursor:pointer}.remember-me label{font-size:.9rem;color:#4b5563;cursor:pointer}.check-user-overlay{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(10,10,14,0.6);backdrop-filter:blur(8px);display:none;justify-content:center;align-items:center;z-index:9999}.check-user-overlay.active{display:flex}.check-user-box{background:#fff;border-radius:30px;padding:2.5rem 3rem;max-width:450px;width:100%;text-align:center;box-shadow:0 40px 80px rgba(0,0,0,0.3);animation:fadeIn .3s ease}.check-user-box .avatar-big{width:80px;height:80px;border-radius:50%;background:linear-gradient(135deg,#b8962e,#d4af37);color:#fff;display:flex;align-items:center;justify-content:center;font-size:2.5rem;font-weight:600;margin:0 auto 1rem;box-shadow:0 8px 30px rgba(184,150,46,0.3)}.check-user-box h2{font-weight:300;color:#1a1a1e;margin-bottom:.3rem}.check-user-box .user-email{color:#8b97a8;font-size:.9rem;margin-bottom:1.5rem}.check-user-box .btn-group{display:flex;gap:1rem;justify-content:center}.check-user-box .btn-group button{padding:.6rem 2rem;border:none;border-radius:60px;font-size:1rem;font-weight:500;cursor:pointer;transition:all .3s ease}.check-user-box .btn-yes{background:linear-gradient(135deg,#b8962e,#d4af37);color:#fff;box-shadow:0 4px 15px rgba(184,150,46,0.3)}.check-user-box .btn-yes:hover{transform:translateY(-2px) scale(1.02);box-shadow:0 8px 25px rgba(184,150,46,0.4)}.check-user-box .btn-no{background:#e2e8f0;color:#4b5563}.check-user-box .btn-no:hover{background:#a14f4f;color:#fff}.main-page{display:none}.main-page.active{display:block}.main-header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;padding:1rem 0;border-bottom:2px solid #d4af37;margin-bottom:2rem}.main-header .logo{font-size:2rem;font-weight:300}.main-header .logo span{background:linear-gradient(135deg,#b8962e,#d4af37);-webkit-background-clip:text;-webkit-text-fill-color:transparent;font-weight:400}.main-header .user-info{display:flex;align-items:center;gap:1rem}.main-header .user-info .avatar{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#b8962e,#d4af37);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:1.2rem;box-shadow:0 4px 15px rgba(184,150,46,0.3)}.main-header .user-name{font-weight:500}.main-header .user-role{font-size:.7rem;color:#8b97a8;background:#f0f2f5;padding:.1rem .6rem;border-radius:30px}.btn-logout{padding:.4rem 1.2rem;border:1px solid #e5b3b3;border-radius:60px;background:none;color:#a14f4f;cursor:pointer;transition:.2s;font-size:.8rem}.btn-logout:hover{background:#a14f4f;color:#fff}.sections-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:1.5rem;padding:1rem 0}.section-card{background:#fff;border-radius:24px;overflow:hidden;box-shadow:0 8px 30px rgba(0,0,0,0.08);cursor:pointer;transition:all .4s cubic-bezier(.34,1.56,.64,1);border:2px solid transparent}.section-card:hover{transform:translateY(-8px);box-shadow:0 20px 50px rgba(184,150,46,0.15);border-color:#d4af37}.section-card .section-image{width:100%;height:120px;display:flex;align-items:center;justify-content:center;font-size:40px;background:linear-gradient(135deg,#fef3c7,#fde68a)}.section-card .section-info{padding:.8rem}.section-card .section-info h3{font-size:.95rem;font-weight:500;margin-bottom:.1rem}.section-card .section-info p{color:#8b97a8;font-size:.75rem}.section-card .section-badge{display:inline-block;font-size:.55rem;padding:.05rem .4rem;border-radius:30px;background:#b8962e;color:#fff;margin-top:.2rem}.panels-container{display:none}.panels-container.active{display:block}.service-panel{display:none}.service-panel.active{display:block}.panel-header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;margin-bottom:1.5rem;padding-bottom:1rem;border-bottom:1px solid #e2e8f0}.panel-header h2{font-size:1.3rem;font-weight:300;border-left:4px solid #d4af37;padding-left:1rem}.btn-back{padding:.3rem 1rem;border:1px solid #d0d7e2;border-radius:60px;background:none;cursor:pointer;transition:all .3s ease;font-size:.8rem;color:#4b5563}.btn-back:hover{border-color:#b8962e;color:#b8962e}.btn{padding:.35rem 1.2rem;border:none;border-radius:60px;background:linear-gradient(135deg,#1a1a1e,#2d2d35);color:#fff;font-size:.8rem;cursor:pointer;transition:all .3s cubic-bezier(.34,1.56,.64,1);font-weight:500;box-shadow:0 4px 15px rgba(0,0,0,0.1)}.btn:hover{background:linear-gradient(135deg,#b8962e,#d4af37);transform:translateY(-2px) scale(1.02);box-shadow:0 8px 25px rgba(184,150,46,0.3)}.btn-sm{padding:.15rem .7rem;font-size:.65rem;border-radius:40px;border:1px solid #d0d7e2;background:rgba(255,255,255,0.8);cursor:pointer;transition:all .3s cubic-bezier(.34,1.56,.64,1);color:#4b5563}.btn-sm:hover{border-color:#b8962e;color:#b8962e;transform:translateY(-1px)}.btn-sm.gold{border-color:#d4af37;color:#b8962e}.btn-sm.gold:hover{background:linear-gradient(135deg,#b8962e,#d4af37);color:#fff}.btn-sm.danger{border-color:#e5b3b3;color:#a14f4f}.btn-sm.danger:hover{background:#a14f4f;color:#fff}.btn-sm.green{border-color:#27ae60;color:#27ae60}.btn-sm.green:hover{background:#27ae60;color:#fff}.btn-sm.purple{border-color:#8e44ad;color:#8e44ad}.btn-sm.purple:hover{background:#8e44ad;color:#fff}.btn-sm.blue{border-color:#3b82f6;color:#3b82f6}.btn-sm.blue:hover{background:#3b82f6;color:#fff}.card{background:rgba(255,255,255,0.92);backdrop-filter:blur(10px);border-radius:20px;padding:.8rem 1rem;box-shadow:0 4px 15px rgba(0,0,0,0.05);border:1px solid rgba(255,255,255,0.5);transition:all .3s ease}.card:hover{border-color:#d4af37;box-shadow:0 8px 30px rgba(184,150,46,0.12)}.card-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:.3rem;flex-wrap:wrap;gap:4px}.card-id{font-size:.65rem;color:#8b97a8;font-weight:500}.card-status{font-size:.6rem;padding:.05rem .4rem;border-radius:30px;font-weight:500}.card-detail{font-size:.8rem;margin:2px 0}.card-actions{margin-top:.4rem;display:flex;flex-wrap:wrap;gap:4px}.cards-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1rem}.empty-state{color:#8b97a8;text-align:center;padding:1.5rem 0;background:rgba(255,255,255,0.5);border-radius:30px;border:1px dashed #dce2ec;font-size:.85rem}.status-new{background:#e6f0ff;color:#1a4f8b}.status-processing{background:#fff4e0;color:#a86f1a}.status-done{background:#e6f7ed;color:#0f6e4a}.status-cancelled{background:#fde8e8;color:#a14f4f}.status-active{background:#e6f7ed;color:#0f6e4a}.status-closed{background:#f0f0f0;color:#5b5b5b}.status-accepted{background:#e6f7ed;color:#0f6e4a}.status-rejected{background:#fde8e8;color:#a14f4f}.status-pending{background:#fff4e0;color:#a86f1a}.status-approved{background:#d1fae5;color:#065f46}.status-denied{background:#fde8e8;color:#991b1b}.badge{background:#a14f4f;color:#fff;border-radius:30px;padding:.05rem .4rem;font-size:.55rem;margin-left:4px}.badge.gold{background:#b8962e}.modal{background:rgba(255,255,255,0.97);backdrop-filter:blur(20px);border-radius:30px;padding:1.5rem 2rem;box-shadow:0 40px 80px rgba(0,0,0,0.2);max-width:700px;width:100%;max-height:90vh;overflow-y:auto;animation:fadeIn .3s ease}.modal-overlay{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(10,10,14,0.4);backdrop-filter:blur(3px);display:none;justify-content:center;align-items:center;z-index:999;padding:1rem}.modal-overlay.active{display:flex}.modal-close{float:right;font-size:2rem;cursor:pointer;color:#a0aaba;background:none;border:none}.btn-submit{width:100%;padding:.6rem;border:none;border-radius:60px;background:linear-gradient(135deg,#1a1a1e,#2d2d35);color:#fff;font-size:.85rem;font-weight:500;cursor:pointer;transition:all .3s ease;margin-top:.5rem}.btn-submit:hover{background:linear-gradient(135deg,#b8962e,#d4af37);transform:translateY(-3px);box-shadow:0 8px 30px rgba(184,150,46,0.3)}.btn-submit:disabled{opacity:.5;cursor:not-allowed}.btn-submit:disabled:hover{background:linear-gradient(135deg,#1a1a1e,#2d2d35);transform:none;box-shadow:none}.search-box{display:flex;gap:8px;margin-bottom:1rem;flex-wrap:wrap}.search-box input{flex:1;min-width:150px;padding:.4rem .8rem;border:1px solid #e2e8f0;border-radius:14px;font-size:.85rem;background:rgba(255,255,255,0.8)}.search-box input:focus{outline:none;border-color:#d4af37;box-shadow:0 0 0 4px rgba(212,175,55,0.06)}.search-box button{padding:.4rem 1rem;border:none;border-radius:14px;background:linear-gradient(135deg,#1a1a1e,#2d2d35);color:#fff;cursor:pointer;transition:all .3s ease;font-size:.8rem}.search-box button:hover{background:linear-gradient(135deg,#b8962e,#d4af37);transform:translateY(-2px)}.user-detail-card{background:rgba(255,255,255,0.9);border-radius:16px;padding:1rem;border:1px solid rgba(212,175,55,0.2);margin-bottom:.5rem}.sort-select{padding:.3rem .8rem;border:1px solid #d0d7e2;border-radius:14px;font-size:.8rem;background:#fff;cursor:pointer}.toast{position:fixed;bottom:2rem;left:50%;transform:translateX(-50%) translateY(100px);background:rgba(26,26,30,0.95);backdrop-filter:blur(20px);color:#fff;padding:.5rem 1.5rem;border-radius:60px;font-size:.85rem;box-shadow:0 20px 50px rgba(0,0,0,0.3);opacity:0;transition:all .4s cubic-bezier(.34,1.56,.64,1);z-index:1000;border:1px solid rgba(212,175,55,0.3)}.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}.history-filter{display:flex;gap:8px;margin-bottom:1rem;flex-wrap:wrap;align-items:center}.history-filter select,.history-filter input{padding:.3rem .8rem;border:1px solid #d0d7e2;border-radius:14px;font-size:.8rem;background:#fff}@media(max-width:768px){.auth-box{padding:1.5rem}.modal{padding:1.2rem}.sections-grid{grid-template-columns:1fr 1fr}.check-user-box{padding:1.5rem}}@media(max-width:480px){.sections-grid{grid-template-columns:1fr}}.agreement-scroll{max-height:150px;overflow-y:auto;padding:.3rem .8rem;background:#fafbfc;border-radius:14px;border:1px solid #e2e8f0;font-size:.7rem;line-height:1.6;color:#2d3748;margin-bottom:.8rem}.sticker-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:8px 0}.sticker-item{font-size:1.8rem;cursor:pointer;text-align:center;padding:4px;border-radius:12px;border:2px solid transparent;transition:all .2s}.sticker-item:hover{border-color:#d4af37;background:#fef3c7;transform:scale(1.1)}.chat-item{padding:6px 10px;border-radius:12px;cursor:pointer;transition:all .2s;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #eef2f7}.chat-item:hover{background:#f0f2f5}.chat-item .chat-name{font-weight:500;font-size:.85rem}.chat-item .chat-last{font-size:.7rem;color:#8b97a8}.message-area{max-height:350px;overflow-y:auto;padding:6px;background:#fafbfc;border-radius:16px;border:1px solid #e2e8f0}.message{display:flex;margin-bottom:4px}.message.own{justify-content:flex-end}.message.other{justify-content:flex-start}.message .bubble{max-width:70%;padding:4px 10px;border-radius:16px;font-size:.8rem;word-wrap:break-word}.message.own .bubble{background:linear-gradient(135deg,#b8962e,#d4af37);color:#fff}.message.other .bubble{background:#fff;border:1px solid #e2e8f0}.message .time{font-size:.55rem;color:#8b97a8;margin-left:4px;align-self:flex-end}.file-upload-btn{display:inline-block;padding:4px 10px;border:1px solid #d0d7e2;border-radius:30px;cursor:pointer;font-size:.7rem;transition:all .2s}.file-upload-btn:hover{background:#f0f2f5}.profile-avatar{width:100px;height:100px;border-radius:50%;object-fit:cover;border:3px solid #d4af37;margin:0 auto 1rem;display:block}.qr-container{display:flex;justify-content:center;margin:1rem 0}.qr-container canvas{max-width:180px;height:auto}.wallet-balance{font-size:1.8rem;font-weight:300;text-align:center;padding:.8rem;background:#fff;border-radius:20px;box-shadow:0 4px 15px rgba(0,0,0,0.05)}
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<link rel="icon" href="data:,">
+<title>Wishlists</title>
+<style>
+  :root{
+    --bg:#f5f5f7; --card:#fff; --text:#1c1c1e; --muted:#8e8e93;
+    --accent:#007aff; --danger:#ff3b30; --ok:#34c759; --border:#e5e5ea;
+    --radius:14px;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    font-size:16px;line-height:1.4}
+  body{padding-bottom:env(safe-area-inset-bottom)}
+  .app{max-width:640px;margin:0 auto;padding:12px}
+  h1{font-size:22px;margin:8px 0 16px}
+  h2{font-size:18px;margin:16px 0 8px}
+  .card{background:var(--card);border-radius:var(--radius);padding:14px;margin-bottom:12px;
+    box-shadow:0 1px 2px rgba(0,0,0,.04)}
+  input,textarea,select,button{font:inherit;width:100%;padding:12px;border-radius:10px;
+    border:1px solid var(--border);background:#fff;color:var(--text);margin:6px 0}
+  input:focus,textarea:focus,select:focus{outline:none;border-color:var(--accent)}
+  button{background:var(--accent);color:#fff;border:none;font-weight:600;cursor:pointer}
+  button:active{opacity:.8}
+  button.secondary{background:#e5e5ea;color:var(--text)}
+  button.danger{background:var(--danger)}
+  button.small{padding:8px 12px;width:auto;font-size:14px;margin:4px 4px 4px 0}
+  .row{display:flex;gap:8px;align-items:center}
+  .row > *{flex:1}
+  .row > .small{flex:0}
+  .muted{color:var(--muted);font-size:13px}
+  .badge{display:inline-block;padding:2px 8px;border-radius:8px;font-size:12px;background:#e5e5ea}
+  .hidden{display:none!important}
+  .item-row{display:flex;gap:8px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--border)}
+  .item-row:last-child{border-bottom:none}
+  .item-row.done .item-title{text-decoration:line-through;color:var(--muted)}
+  .item-title{font-weight:600;word-break:break-word}
+  .item-meta{font-size:13px;color:var(--muted);word-break:break-word}
+  .checkbox{width:24px;height:24px;flex:0 0 24px;border-radius:6px;border:2px solid var(--border);
+    display:flex;align-items:center;justify-content:center;cursor:pointer;background:#fff}
+  .checkbox.checked{background:var(--ok);border-color:var(--ok);color:#fff}
+  .tabs{display:flex;gap:6px;margin:8px 0 12px;overflow-x:auto;padding-bottom:2px}
+  .tabs button{flex:0 0 auto;width:auto;padding:8px 14px;background:#e5e5ea;color:var(--text);font-weight:500}
+  .tabs button.active{background:var(--accent);color:#fff}
+  .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#1c1c1e;color:#fff;
+    padding:10px 16px;border-radius:10px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:9999}
+  .toast.show{opacity:1}
+  .suggest{background:#fff;border:1px solid var(--border);border-radius:10px;margin-top:-4px;overflow:hidden}
+  .suggest div{padding:10px 12px;cursor:pointer;border-bottom:1px solid var(--border)}
+  .suggest div:last-child{border-bottom:none}
+  .suggest div:active{background:#f0f0f5}
+  @media (max-width:400px){ .app{padding:8px} h1{font-size:20px} }
+</style>
 </head>
 <body>
-
-<!-- АВТОРИЗАЦИЯ -->
-<div id="authPage" class="auth-page">
-    <div class="auth-box">
-        <div class="logo">ad.<span>сервисы</span></div>
-        <div class="subtitle">Войдите или создайте аккаунт</div>
-        <div class="auth-tabs">
-            <button class="active" data-tab="login">Вход</button>
-            <button data-tab="register">Регистрация</button>
-        </div>
-        <div id="formLogin" class="auth-form active">
-            <form id="loginForm">
-                <div class="form-group"><label>Email</label><input type="email" id="loginEmail" placeholder="ivan@mail.ru" required></div>
-                <div class="form-group"><label>Пароль</label><input type="password" id="loginPassword" placeholder="••••••••" required></div>
-                <div class="remember-me"><input type="checkbox" id="rememberMe"><label for="rememberMe">Запомнить меня</label></div>
-                <div id="loginError" class="auth-error"></div>
-                <button type="submit" class="btn-auth">Войти</button>
-            </form>
-        </div>
-        <div id="formRegister" class="auth-form">
-            <form id="registerForm">
-                <div class="form-group"><label>ФИО</label><input type="text" id="regFio" placeholder="Иванов Иван Иванович" required></div>
-                <div class="form-group"><label>Email</label><input type="email" id="regEmail" placeholder="ivan@mail.ru" required></div>
-                <div class="form-group"><label>Пароль (мин. 6)</label><input type="password" id="regPassword" placeholder="••••••••" minlength="6" required></div>
-                <div class="checkbox-group"><input type="checkbox" id="regAgreement" required><label for="regAgreement">Я принимаю <a href="#" id="showAgreement" style="color:#b8962e;">соглашение</a></label></div>
-                <div id="registerError" class="auth-error"></div>
-                <button type="submit" class="btn-auth">Создать аккаунт</button>
-            </form>
-        </div>
-    </div>
-</div>
-
-<!-- ПРОВЕРКА ПОЛЬЗОВАТЕЛЯ -->
-<div id="checkUserOverlay" class="check-user-overlay">
-    <div class="check-user-box">
-        <div class="avatar-big" id="checkAvatar">A</div>
-        <h2 id="checkUserName">Имя</h2>
-        <div class="user-email" id="checkUserEmail">email@mail.ru</div>
-        <p style="color:#8b97a8;margin-bottom:1.5rem;">Это вы?</p>
-        <div class="btn-group">
-            <button class="btn-yes" id="checkYes">✅ Да</button>
-            <button class="btn-no" id="checkNo">❌ Нет</button>
-        </div>
-    </div>
-</div>
-
-<!-- ГЛАВНАЯ -->
-<div id="mainPage" class="main-page">
-    <div class="container">
-        <div class="main-header">
-            <div class="logo">ad.<span>сервисы</span></div>
-            <div class="user-info">
-                <span class="user-name" id="headerUserName">Имя</span>
-                <span class="user-role" id="headerUserRole">Пользователь</span>
-                <div class="avatar" id="headerAvatar">A</div>
-                <button class="btn-logout" id="logoutBtn">Выйти</button>
-            </div>
-        </div>
-        <div id="sectionsGrid" class="sections-grid"></div>
-    </div>
-</div>
-
-<!-- ПАНЕЛИ -->
-<div id="panelsContainer" class="panels-container">
-    <div class="container">
-        <div id="panel-food" class="service-panel"><div class="panel-header"><button class="btn-back" data-back>← Назад</button><h2>🍕 Еда</h2><button class="btn" id="btnFoodOrder">➕ Заказать</button></div><div id="foodContainer" class="cards-grid"><div class="empty-state">Нет заказов</div></div></div>
-        <div id="panel-work" class="service-panel"><div class="panel-header"><button class="btn-back" data-back>← Назад</button><h2>💼 Работа</h2><button class="btn" id="btnWorkVacancy">➕ Создать вакансию</button></div><h3 style="font-weight:300;border-left:4px solid #8e44ad;padding-left:1rem;margin:1rem 0;">Вакансии</h3><div id="workVacancies" class="cards-grid"><div class="empty-state">Нет вакансий</div></div><h3 style="font-weight:300;border-left:4px solid #8e44ad;padding-left:1rem;margin:1rem 0;">Мои отклики</h3><div id="workApplications" class="cards-grid"><div class="empty-state">Нет откликов</div></div></div>
-        <div id="panel-cleaning" class="service-panel"><div class="panel-header"><button class="btn-back" data-back>← Назад</button><h2>🧹 Уборка</h2><button class="btn" id="btnCleaningOrder">➕ Заказать</button></div><div id="cleaningContainer" class="cards-grid"><div class="empty-state">Нет заявок</div></div></div>
-        <div id="panel-massage" class="service-panel"><div class="panel-header"><button class="btn-back" data-back>← Назад</button><h2>💆 Массаж</h2><button class="btn" id="btnMassageOrder">➕ Записаться</button></div><div id="massageContainer" class="cards-grid"><div class="empty-state">Нет записей</div></div></div>
-        <div id="panel-history" class="service-panel"><div class="panel-header"><button class="btn-back" data-back>← Назад</button><h2>📋 История</h2></div><div class="history-filter"><select id="historyTypeFilter"><option value="all">Все типы</option><option value="food">🍕 Еда</option><option value="cleaning">🧹 Уборка</option><option value="work">💼 Работа</option><option value="massage">💆 Массаж</option><option value="roomvisit">🚪 Посещение</option><option value="pass">🎫 Пропуск</option><option value="subscription">📅 Абонемент</option></select><select id="historyStatusFilter"><option value="all">Все статусы</option><option value="new">Новый</option><option value="processing">В работе</option><option value="done">Выполнено</option><option value="cancelled">Отменён</option><option value="rejected">Отклонён</option><option value="approved">Одобрено</option><option value="denied">Отказано</option><option value="completed">Завершено</option></select><input type="text" id="historySearch" placeholder="Поиск по ID..."><button class="btn-sm" id="historySearchBtn">🔍</button></div><div id="historyContainer" class="cards-grid"><div class="empty-state">Нет заказов</div></div></div>
-        <div id="panel-messenger" class="service-panel"><div class="panel-header"><button class="btn-back" data-back>← Назад</button><h2>💬 Мессенджер</h2></div><div class="search-box"><input type="text" id="messengerSearch" placeholder="Поиск..."><button id="messengerSearchBtn">🔍</button></div><div id="messengerChats" class="cards-grid"><div class="empty-state">Нет чатов</div></div><div id="messengerChatWindow" style="display:none;margin-top:1rem;border-top:1px solid #e2e8f0;padding-top:1rem;"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.5rem;"><h3 id="chatPartnerName">Собеседник</h3><button class="btn-sm" id="chatBackBtn">← Назад</button></div><div id="messageArea" class="message-area"></div><div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap;"><input type="text" id="messageInput" placeholder="Сообщение..." style="flex:1;padding:.4rem .8rem;border:1px solid #e2e8f0;border-radius:30px;font-size:.85rem;"><button class="btn-sm" id="sendMessageBtn">📤</button><button class="btn-sm" id="stickerBtn">😺</button><label class="file-upload-btn">📷<input type="file" id="fileInput" accept="image/*,audio/*,video/*" style="display:none"></label></div><div id="stickerPanel" style="display:none;margin-top:8px;border-top:1px solid #e2e8f0;padding-top:8px;"><div class="sticker-grid" id="stickerGrid"></div></div></div></div>
-        <div id="panel-profile" class="service-panel"><div class="panel-header"><button class="btn-back" data-back>← Назад</button><h2>👤 Профиль</h2></div><div id="profileContainer"><div class="empty-state">Загрузка...</div></div></div>
-        <div id="panel-support" class="service-panel"><div class="panel-header"><button class="btn-back" data-back>← Назад</button><h2>🆘 Поддержка</h2><button class="btn" id="btnSupportNew">➕ Новое</button></div><div id="supportContainer" class="cards-grid"><div class="empty-state">Нет обращений</div></div></div>
-        <div id="panel-wallet" class="service-panel"><div class="panel-header"><button class="btn-back" data-back>← Назад</button><h2>💰 Кошелёк</h2></div><div id="walletContainer"><div class="empty-state">Загрузка...</div></div></div>
-        <div id="panel-bank" class="service-panel"><div class="panel-header"><button class="btn-back" data-back>← Назад</button><h2>💳 Банк</h2></div><div id="bankContainer"><div class="empty-state">Загрузка...</div></div></div>
-        <div id="panel-roomvisit" class="service-panel"><div class="panel-header"><button class="btn-back" data-back>← Назад</button><h2>🚪 Посещение комнаты</h2><button class="btn" id="btnRoomVisitRequest">➕ Новая заявка</button></div><div id="roomVisitContainer" class="cards-grid"><div class="empty-state">Нет заявок</div></div></div>
-        <div id="panel-pass" class="service-panel"><div class="panel-header"><button class="btn-back" data-back>← Назад</button><h2>🎫 Пропуска</h2><button class="btn" id="btnPassOrder">➕ Заказать пропуск</button></div><h3 style="font-weight:300;border-left:4px solid #3b82f6;padding-left:1rem;margin:1rem 0;">Мои пропуска</h3><div id="passContainer" class="cards-grid"><div class="empty-state">Нет пропусков</div></div></div>
-        <div id="panel-subscription" class="service-panel"><div class="panel-header"><button class="btn-back" data-back>← Назад</button><h2>📅 Абонементы</h2><button class="btn" id="btnSubscriptionOrder">➕ Заказать абонемент</button></div><h3 style="font-weight:300;border-left:4px solid #3b82f6;padding-left:1rem;margin:1rem 0;">Мои абонементы</h3><div id="subscriptionContainer" class="cards-grid"><div class="empty-state">Нет абонементов</div></div></div>
-        <div id="panel-admin" class="service-panel"><div class="panel-header"><button class="btn-back" data-back>← Назад</button><h2>👑 Админ-панель</h2></div><div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:1rem;"><button class="btn-sm gold" id="adminTabSubscriptions">📅 Абонементы</button><button class="btn-sm green" id="adminTabApplications">📋 Заказы</button><button class="btn-sm purple" id="adminTabUsers">👥 Пользователи</button><button class="btn-sm blue" id="adminTabSupport">💬 Поддержка</button><button class="btn-sm gold" id="adminTabHistory">📋 История</button></div><div id="adminContent"></div></div>
-    </div>
-</div>
-
-<!-- МОДАЛКИ -->
-<div id="modalFood" class="modal-overlay"><div class="modal"><button class="modal-close" id="closeFood">&times;</button><h2>🍕 Заказ еды</h2><form id="formFood"><div class="form-group"><label>Блюдо</label><input type="text" id="foodDish" placeholder="Пицца..." required></div><div style="display:flex;gap:1rem;flex-wrap:wrap;"><div class="form-group" style="flex:1;"><label>Комната</label><input type="text" id="foodRoom" required></div><div class="form-group" style="flex:1;"><label>Кол-во</label><input type="number" id="foodQty" value="1" min="1"></div></div><div class="form-group"><label>Сумма заказа (₽)</label><input type="number" id="foodSum" placeholder="Сумма" required min="1"></div><div class="form-group"><label>Промокод</label><input type="text" id="foodPromo" placeholder="Введите промокод"></div><button type="submit" class="btn-submit">📤 Отправить заказ</button></form></div></div>
-
-<div id="modalVacancy" class="modal-overlay"><div class="modal"><button class="modal-close" id="closeVacancy">&times;</button><h2>💼 Создание вакансии</h2><form id="formVacancy"><div class="form-group"><label>Название</label><input type="text" id="vacancyTitle" required></div><div class="form-group"><label>Компания</label><input type="text" id="vacancyCompany" required></div><div class="form-group"><label>Кол-во мест</label><input type="number" id="vacancyPlaces" value="1" min="1" required></div><div class="form-group"><label>Время висения (часы)</label><input type="number" id="workTimeFirst" placeholder="Сколько часов висеть" min="1" required></div><div class="form-group"><label>Описание</label><textarea id="vacancyDesc" required></textarea></div><div class="form-group"><label>Требования</label><textarea id="vacancyRequirements" required></textarea></div><button type="submit" class="btn-submit">📤 Отправить</button></form></div></div>
-
-<div id="modalApplication" class="modal-overlay"><div class="modal"><button class="modal-close" id="closeApplication">&times;</button><h2>📋 Отклик</h2><form id="formApplication"><div class="form-group"><label>Вакансия</label><input type="text" id="appVacancy" readonly></div><div class="form-group"><label>О себе</label><textarea id="appInfo" required></textarea></div><div class="form-group"><label>Дополнительно</label><div class="checkbox-group"><label><input type="checkbox" value="Командировки"> Командировки</label><label><input type="checkbox" value="Переработки"> Переработки</label><label><input type="checkbox" value="Права"> Права</label><label><input type="checkbox" value="Автомобиль"> Автомобиль</label><label><input type="checkbox" value="Удалёнка"> Удалёнка</label><label><input type="checkbox" value="Сменный"> Сменный</label><label><input type="checkbox" value="Английский"> Английский</label><label><input type="checkbox" value="Опыт >1 года"> Опыт >1 года</label></div></div><button type="submit" class="btn-submit">📤 Отправить</button></form></div></div>
-
-<div id="modalCleaning" class="modal-overlay"><div class="modal"><button class="modal-close" id="closeCleaning">&times;</button><h2>🧹 Уборка</h2><form id="formCleaning"><div class="form-group"><label>Комната</label><input type="text" id="cleanRoom" required></div><div style="display:flex;gap:1rem;flex-wrap:wrap;"><div class="form-group" style="flex:1;"><label>Дата</label><input type="date" id="cleanDate" required></div><div class="form-group" style="flex:1;"><label>Время</label><input type="time" id="cleanTime" required></div></div><div class="form-group"><label>Время уборки (минуты)</label><input type="number" id="cleanMinutes" placeholder="Сколько минут убирать" min="1" required></div><div class="form-group"><label>Количество уборок</label><input type="number" id="cleanCount" placeholder="Количество" min="1" required></div><div class="form-group"><label>Промокод</label><input type="text" id="cleanPromo" placeholder="Введите промокод"></div><button type="submit" class="btn-submit">📤 Отправить заявку</button></form></div></div>
-
-<div id="modalMassage" class="modal-overlay"><div class="modal"><button class="modal-close" id="closeMassage">&times;</button><h2>💆 Массаж</h2><form id="formMassage"><div class="form-group"><label>Комната</label><input type="text" id="massageRoom" placeholder="304" required></div><div class="form-group"><label>Тип</label><select id="massageType" required><option value="">Выберите...</option><option value="Классический">Классический</option><option value="Спортивный">Спортивный</option><option value="Расслабляющий">Расслабляющий</option><option value="Точечный">Точечный</option><option value="Тайский">Тайский</option><option value="Шведский">Шведский</option><option value="Антицеллюлитный">Антицеллюлитный</option><option value="Лимфодренажный">Лимфодренажный</option></select></div><div style="display:flex;gap:1rem;flex-wrap:wrap;"><div class="form-group" style="flex:1;"><label>Время</label><input type="time" id="massageTime" required></div><div class="form-group" style="flex:1;"><label>Длительность</label><select id="massageDuration" required><option value="30">30 мин</option><option value="45">45 мин</option><option value="60" selected>60 мин</option><option value="90">90 мин</option><option value="120">120 мин</option></select></div></div><div class="form-group"><label>Количество сеансов</label><input type="number" id="massageCount" placeholder="Количество" min="1" required></div><div class="form-group"><label>Пожелания</label><textarea id="massageNote"></textarea></div><div class="form-group"><label>Промокод</label><input type="text" id="massagePromo" placeholder="Введите промокод"></div><div class="agreement-scroll"><p><strong>1.</strong> Уважительное поведение.</p><p><strong>2.</strong> Запрещены скандалы.</p><p><strong>3.</strong> При агрессии — без возврата.</p><p><strong>4.</strong> Не мешать.</p><p><strong>5.</strong> Не требовать лишнего.</p><p><strong>6.</strong> Сообщить о болезнях.</p><p><strong>7.</strong> Ответственность за утаивание.</p><p><strong>8.</strong> Отказ при противопоказаниях.</p><p><strong>9.</strong> Опоздание >15 мин — неявка.</p><p><strong>10.</strong> Телефон запрещён.</p></div><div class="checkbox-group"><input type="checkbox" id="massageAgreement" required><label>Я согласен</label></div><button type="submit" class="btn-submit" id="massageSubmitBtn" disabled>📤 Отправить заявку</button></form></div></div>
-
-<div id="modalSupportNew" class="modal-overlay"><div class="modal"><button class="modal-close" id="closeSupportNew">&times;</button><h2>🆘 Новое обращение</h2><form id="formSupportNew"><div class="form-group"><label>Проблема</label><textarea id="supportProblem" placeholder="Опишите..." required></textarea></div><div class="form-group"><label>Срочность</label><select id="supportUrgency" required><option value="не срочно">Не срочно</option><option value="срочно">Срочно</option></select></div><button type="submit" class="btn-submit">📤 Отправить</button></form></div></div>
-
-<div id="modalSupportReply" class="modal-overlay"><div class="modal"><button class="modal-close" id="closeSupportReply">&times;</button><h2>💬 Ответ</h2><form id="formSupportReply"><div class="form-group"><label>Ответ</label><textarea id="supportReplyText" required></textarea></div><button type="submit" class="btn-submit">📤 Отправить</button></form></div></div>
-
-<div id="modalRoomVisitRequest" class="modal-overlay"><div class="modal"><button class="modal-close" id="closeRoomVisitRequest">&times;</button><h2>🚪 Заявка на посещение комнаты</h2><form id="formRoomVisitRequest"><div class="form-group"><label>Цель посещения</label><textarea id="roomVisitPurpose" placeholder="Встреча с администратором, ремонт..." required></textarea></div><div style="display:flex;gap:1rem;flex-wrap:wrap;"><div class="form-group" style="flex:1;"><label>Дата</label><input type="date" id="roomVisitDate" required></div><div class="form-group" style="flex:1;"><label>Время</label><input type="time" id="roomVisitTime" required></div></div><button type="submit" class="btn-submit">📤 Отправить заявку</button></form></div></div>
-
-<div id="modalRoomVisitEdit" class="modal-overlay"><div class="modal"><button class="modal-close" id="closeRoomVisitEdit">&times;</button><h2>✏️ Редактирование заявки</h2><form id="formRoomVisitEdit"><div class="form-group"><label>Цель посещения</label><textarea id="roomVisitEditPurpose" required></textarea></div><div style="display:flex;gap:1rem;flex-wrap:wrap;"><div class="form-group" style="flex:1;"><label>Дата</label><input type="date" id="roomVisitEditDate" required></div><div class="form-group" style="flex:1;"><label>Время</label><input type="time" id="roomVisitEditTime" required></div></div><input type="hidden" id="roomVisitEditId"><button type="submit" class="btn-submit">💾 Сохранить изменения</button></form></div></div>
-
-<div id="modalPassOrder" class="modal-overlay"><div class="modal"><button class="modal-close" id="closePassOrder">&times;</button><h2>🎫 Заказ пропуска</h2><form id="formPassOrder"><div class="form-group"><label>Ваше ФИО</label><input type="text" id="passFio" required></div><div class="form-group"><label>Адрес</label><input type="text" id="passAddress" placeholder="г. Москва, ул. Примерная, д.1" required></div><div class="form-group"><label>Цель получения пропуска</label><textarea id="passPurpose" placeholder="Для прохода в офис..." required></textarea></div><div class="form-group"><label>Срок действия</label><div style="display:flex;gap:0.5rem;flex-wrap:wrap;"><input type="number" id="passDuration" value="30" min="1" style="flex:2;min-width:100px;"><select id="passDurationUnit" style="flex:1;min-width:100px;"><option value="minutes">Минуты</option><option value="hours">Часы</option><option value="days" selected>Дни</option><option value="months">Месяцы</option><option value="years">Годы</option></select></div></div><button type="submit" class="btn-submit">📤 Отправить заявку</button></form></div></div>
-
-<div id="modalSubscriptionOrder" class="modal-overlay"><div class="modal"><button class="modal-close" id="closeSubscriptionOrder">&times;</button><h2>📅 Заказ абонемента</h2><form id="formSubscriptionOrder"><div class="form-group"><label>Срок действия (дней)</label><input type="number" id="subDuration" value="30" min="1" required></div><div class="form-group"><label>Выберите услуги (можно несколько):</label><div class="checkbox-group" id="subServicesCheckboxes"><label><input type="checkbox" value="food" data-sub-service> 🍕 Еда</label><label><input type="checkbox" value="work" data-sub-service> 💼 Работа</label><label><input type="checkbox" value="cleaning" data-sub-service> 🧹 Уборка</label><label><input type="checkbox" value="massage" data-sub-service> 💆 Массаж</label></div></div><div id="subServiceParams" style="display:none;"><div class="form-group" id="foodParams" style="display:none;"><label>🍕 Параметры еды:</label><input type="number" id="foodMaxOrders" placeholder="Макс. заказов" min="1"><input type="number" id="foodMaxSum" placeholder="Макс. сумма заказа" min="1" style="margin-top:4px;"></div><div class="form-group" id="workParams" style="display:none;"><label>💼 Параметры работы:</label><input type="number" id="workTimeFirst" placeholder="Время висения (часы)" min="1"></div><div class="form-group" id="cleaningParams" style="display:none;"><label>🧹 Параметры уборки:</label><input type="number" id="cleanFreeTime" placeholder="Бесплатное время (минуты)" min="1"><input type="number" id="cleanCount" placeholder="Количество уборок" min="1" style="margin-top:4px;"></div><div class="form-group" id="massageParams" style="display:none;"><label>💆 Параметры массажа:</label><input type="number" id="massageFreeTime" placeholder="Бесплатное время (минуты)" min="1"><input type="number" id="massageSessionTime" placeholder="Время 1 сеанса (минуты)" min="1" style="margin-top:4px;"><input type="number" id="massageCount" placeholder="Количество сеансов" min="1" style="margin-top:4px;"></div></div><button type="submit" class="btn-submit">📤 Отправить заявку</button></form></div></div>
-
-<div id="modalSubscriptionReply" class="modal-overlay"><div class="modal"><button class="modal-close" id="closeSubscriptionReply">&times;</button><h2>📩 Ответ на заявку</h2><form id="formSubscriptionReply"><div class="form-group"><label>Стоимость абонемента (₽)</label><input type="number" id="subReplyPrice" required min="1"></div><div class="form-group"><label>Комментарий</label><textarea id="subReplyComment"></textarea></div><div class="form-group"><label>Время выдачи кода (часы)</label><input type="number" id="subReplyHours" value="24" required min="1"></div><input type="hidden" id="subReplyIndex"><button type="submit" class="btn-submit">📤 Ответить</button></form></div></div>
-
-<div id="modalTopUpRequest" class="modal-overlay"><div class="modal"><button class="modal-close" id="closeTopUpRequest">&times;</button><h2>💰 Пополнить баланс</h2><form id="formTopUpRequest"><p style="color:#8b97a8;margin-bottom:1rem;">Напишите сообщение админу для пополнения баланса.</p><div class="form-group"><label>Сумма</label><input type="number" id="topUpAmount" placeholder="Сумма пополнения" required min="1"></div><div class="form-group"><label>Сообщение</label><textarea id="topUpMessage" placeholder="Напишите сообщение..."></textarea></div><button type="submit" class="btn-submit">📤 Отправить запрос</button></form></div></div>
-
-<div id="modalScanQR" class="modal-overlay"><div class="modal"><button class="modal-close" id="closeScanQR">&times;</button><h2>📷 Сканирование QR-кода</h2><div id="qrScanner" style="width:100%;max-width:300px;margin:0 auto;"></div><div id="qrScanResult" style="margin-top:1rem;"></div><button class="btn-sm" id="skipScanBtn">Пропустить сканирование</button></div></div>
-
-<div id="modalAdminCode" class="modal-overlay"><div class="modal"><button class="modal-close" id="closeAdminCode">&times;</button><h2>🔐 Введите код доступа</h2><p style="color:#8b97a8;margin-bottom:1rem;">Требуется для доступа к админ-панели</p><form id="formAdminCode"><div class="form-group"><input type="password" id="adminCodeInput" placeholder="Введите код..." required></div><button type="submit" class="btn-submit">🔓 Подтвердить</button></form></div></div>
-
-<div id="modalAgreement" class="modal-overlay"><div class="modal"><button class="modal-close" id="closeAgreement">&times;</button><h2>📄 Соглашение</h2><div style="max-height:400px;overflow-y:auto;font-size:.9rem;line-height:1.6;color:#2d3748;"><h3>1. Общие положения</h3><p>Настоящее соглашение регулирует отношения между AD.Сервисы и Пользователем.</p><h3>2. Права и обязанности</h3><p>Пользователь обязуется предоставлять достоверные данные.</p><h3>3. Ответственность</h3><p>AD.Сервисы не несёт ответственности за действия пользователей.</p><h3>4. Разрешение споров</h3><p>Все споры решаются через поддержку AD.Сервисы.</p><h3>5. Блокировка</h3><p>Администрация оставляет за собой право блокировать пользователей.</p><p style="margin-top:1rem;color:#b8962e;">© 2026 AD.Сервисы</p></div><button class="btn-submit" id="agreementCloseBtn" style="margin-top:1rem;">Закрыть</button></div></div>
-
-<div id="toast" class="toast"></div>
+<div class="app" id="app"></div>
+<div class="toast" id="toast"></div>
 
 <script>
-(function() {
-    'use strict';
+// ================== НАСТРОЙКИ ==================
+const BIN_USERS   = "6b0dcb0c9ae09061bb8cc1fc";
+const BIN_DATA    = "6b0dcb549ae09061bb8cc2db";
+const BIN_INDEX   = "6b0dcb8f75de94618d387243";
+const MASTER_KEY  = "$2a$10$/lKNp2cCj9lOUJxhWQ0uI./vRHpINQt.MWizWPJOnRinj62u0JIgO";
+const API = "https://api.jsonbin.io/v3/b/";
+const HDR = {
+  "Content-Type":"application/json",
+  "X-Master-Key": MASTER_KEY,
+  "X-Bin-Versioning": "false"
+};
 
-    // ===== КОНФИГ =====
-    const ADMIN_SECRET_CODE = '31441547a';
-    const JSONBIN_MASTER_KEY = '$2a$10$/lKNp2cCj9lOUJxhWQ0uI./vRHpINQt.MWizWPJOnRinj62u0JIgO';
-    const USERS_BIN_ID = '6a56624dda38895dfe5cb6ef';
-    const ORDERS_BIN_ID = '6a569af5f5f4af5e298f4479';
+// ================== УТИЛИТЫ ==================
+const $ = id => document.getElementById(id);
+const uid = (p="") => p + Math.random().toString(36).slice(2,10) + Date.now().toString(36).slice(-4);
+function toast(msg){ const t=$("toast"); t.textContent=msg; t.classList.add("show");
+  clearTimeout(t._t); t._t=setTimeout(()=>t.classList.remove("show"),1800); }
+function esc(s){ return String(s??"").replace(/[&<>"']/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+function nowISO(){ return new Date().toISOString(); }
+function fmtDate(iso){ if(!iso) return "—"; const d=new Date(iso);
+  return d.toLocaleString("ru-RU",{day:"2-digit",month:"2-digit",year:"2-digit",hour:"2-digit",minute:"2-digit"}); }
 
-    let users = [], currentUser = null;
-    // Сохраняем "настоящего" админа, чтобы можно было вернуться из чужого аккаунта
-    let realAdminUser = null;
+async function apiGet(binId){
+  const r = await fetch(API+binId+"/latest", {headers:HDR});
+  if(!r.ok) throw new Error("GET "+r.status);
+  const j = await r.json(); return j.record || {};
+}
+async function apiPut(binId, data){
+  const r = await fetch(API+binId, {method:"PUT", headers:HDR, body:JSON.stringify(data)});
+  if(!r.ok) throw new Error("PUT "+r.status);
+  return r.json();
+}
+async function mutateBin(binId, fn){
+  const cur = await apiGet(binId);
+  const clone = JSON.parse(JSON.stringify(cur || {}));
+  const next = fn(clone) ?? clone;
+  await apiPut(binId, next);
+  return next;
+}
+function normData(obj){
+  if(!obj.users || typeof obj.users !== "object" || Array.isArray(obj.users)) obj.users = {};
+  return obj;
+}
+function normUser(u){
+  return {
+    wishlists: u.wishlists || [],
+    sentShares: u.sentShares || [],
+    receivedShares: u.receivedShares || [],
+    notifications: u.notifications || [],
+    viewLogs: u.viewLogs || []
+  };
+}
+async function getDataRoot(){ return normData(await apiGet(BIN_DATA)); }
+async function getUserData(userId){
+  const root = await getDataRoot();
+  return normUser(root.users[userId] || {});
+}
 
-    let orders = { food: [], cleaning: [], massage: [], applications: [], vacancies: [], roomVisits: [], passes: [], subscriptions: [], supportTickets: [] };
-    let wallets = {}, cards = [], promoCodes = [], chats = {}, messages = {};
-    let adminCurrentTab = 'subscriptions';
-    let refreshInterval = null, supportReplyTarget = null, currentChatId = null;
+// ================== СЕССИЯ (АВТОВХОД) ==================
+const SESSION_KEY = "wl_session";
+function getSession(){ try{ return JSON.parse(localStorage.getItem(SESSION_KEY)||"null"); }catch{ return null; } }
+function setSession(s){ if(s) localStorage.setItem(SESSION_KEY, JSON.stringify(s)); else localStorage.removeItem(SESSION_KEY); }
 
-    // ===== API =====
-    async function readBin(id) {
-        try {
-            const r = await fetch(`https://api.jsonbin.io/v3/b/${id}/latest`, {
-                headers: { 'X-Master-Key': JSONBIN_MASTER_KEY }
-            });
-            if (!r.ok) throw new Error('Ошибка чтения: ' + r.status);
-            return (await r.json()).record || {};
-        } catch(e) {
-            console.error('Ошибка загрузки:', e);
-            return {};
-        }
-    }
+// ================== РОУТЕР ==================
+let state = { page:"login", params:{} };
+function go(page, params={}){ state={page, params}; render(); window.scrollTo(0,0); }
 
-    async function writeBin(id, data) {
-        try {
-            const r = await fetch(`https://api.jsonbin.io/v3/b/${id}`, {
-                method: 'PUT',
-                headers: {
-                    'Content-Type': 'application/json',
-                    'X-Master-Key': JSONBIN_MASTER_KEY
-                },
-                body: JSON.stringify(data)
-            });
-            if (!r.ok) throw new Error('Ошибка записи: ' + r.status);
-            return await r.json();
-        } catch(e) {
-            console.error('Ошибка сохранения:', e);
-            return {};
-        }
-    }
+function render(){
+  const app = $("app");
+  const s = getSession();
+  if(!s){ state.page="login"; app.innerHTML = viewLogin(); bindLogin(); return; }
+  if(state.page==="login") state.page = "home";
+  switch(state.page){
+    case "home": app.innerHTML = viewHome(s); bindHome(s); break;
+    case "wishlist": app.innerHTML = viewWishlist(s); bindWishlist(s); break;
+    case "share": app.innerHTML = viewShare(s); bindShare(s); break;
+    case "inbox": app.innerHTML = viewInbox(s); bindInbox(s); break;
+    case "admin": app.innerHTML = viewAdmin(s); bindAdmin(s); break;
+    default: state.page = "home"; app.innerHTML = viewHome(s); bindHome(s);
+  }
+}
 
-    function saveLocal() {
-        try {
-            const data = { users, orders, wallets, cards, promoCodes, chats, messages };
-            localStorage.setItem('ad_backup', JSON.stringify(data));
-        } catch(e) { console.error('Ошибка локального сохранения:', e); }
-    }
+// ================== ВХОД / РЕГИСТРАЦИЯ ==================
+function viewLogin(){
+  return `
+  <h1>Wishlists</h1>
+  <div class="card">
+    <div class="tabs">
+      <button id="tabLogin" class="active">Вход</button>
+      <button id="tabReg">Регистрация</button>
+    </div>
+    <div id="loginForm">
+      <input id="lNick" placeholder="Ник" autocomplete="username">
+      <input id="lPass" type="password" placeholder="Пароль" autocomplete="current-password">
+      <button id="btnLogin">Войти</button>
+    </div>
+    <div id="regForm" class="hidden">
+      <input id="rNick" placeholder="Придумай ник (рус/англ)">
+      <input id="rPass" type="password" placeholder="Пароль" autocomplete="new-password">
+      <input id="rPass2" type="password" placeholder="Повтори пароль">
+      <button id="btnReg">Зарегистрироваться</button>
+    </div>
+  </div>`;
+}
+function bindLogin(){
+  $("tabLogin").onclick = ()=>{ $("tabLogin").classList.add("active"); $("tabReg").classList.remove("active");
+    $("loginForm").classList.remove("hidden"); $("regForm").classList.add("hidden"); };
+  $("tabReg").onclick = ()=>{ $("tabReg").classList.add("active"); $("tabLogin").classList.remove("active");
+    $("regForm").classList.remove("hidden"); $("loginForm").classList.add("hidden"); };
 
-    function loadLocal() {
-        try {
-            const data = localStorage.getItem('ad_backup');
-            if (data) {
-                const parsed = JSON.parse(data);
-                if (parsed.users) users = parsed.users;
-                if (parsed.orders) orders = parsed.orders;
-                if (parsed.wallets) wallets = parsed.wallets;
-                if (parsed.cards) cards = parsed.cards;
-                if (parsed.promoCodes) promoCodes = parsed.promoCodes;
-                if (parsed.chats) chats = parsed.chats;
-                if (parsed.messages) messages = parsed.messages;
-                return true;
-            }
-        } catch(e) { console.error('Ошибка загрузки локальных данных:', e); }
-        return false;
-    }
+  $("btnLogin").onclick = async ()=>{
+    const nick = $("lNick").value.trim(), pass = $("lPass").value;
+    if(!nick||!pass) return toast("Заполни ник и пароль");
+    try{
+      const root = await apiGet(BIN_USERS);
+      const users = root.users || [];
+      const u = users.find(x=>x.nickname.toLowerCase()===nick.toLowerCase());
+      if(!u || u.password!==pass) return toast("Неверный ник или пароль");
+      setSession({userId:u.userId, nickname:u.nickname, role:u.role});
+      go("home");
+    }catch(e){ toast("Ошибка сети: "+e.message); }
+  };
 
-    async function saveAll() {
-        try {
-            await writeBin(USERS_BIN_ID, { users });
-            await writeBin(ORDERS_BIN_ID, { orders, wallets, cards, promoCodes, chats, messages });
-        } catch(e) { console.error('❌ Ошибка сохранения в JSONBin:', e); }
-        saveLocal();
-    }
+  $("btnReg").onclick = async ()=>{
+    const nick = $("rNick").value.trim(), p1=$("rPass").value, p2=$("rPass2").value;
+    if(!nick||!p1) return toast("Заполни поля");
+    if(p1!==p2) return toast("Пароли не совпадают");
+    if(!/^[A-Za-zА-Яа-яЁё0-9_\- ]{2,30}$/.test(nick)) return toast("Ник: 2–30 символов");
+    try{
+      let createdUser = null;
+      await mutateBin(BIN_USERS, obj=>{
+        obj.users = obj.users || [];
+        if(obj.users.some(x=>x.nickname.toLowerCase()===nick.toLowerCase()))
+          throw new Error("Ник уже занят");
+        createdUser = { userId: uid("u_"), nickname:nick, password:p1, role:"user", createdAt: nowISO() };
+        obj.users.push(createdUser);
+        return obj;
+      });
+      await mutateBin(BIN_DATA, obj=>{
+        normData(obj);
+        obj.users[createdUser.userId] = normUser({});
+        return obj;
+      });
+      setSession({userId:createdUser.userId, nickname:createdUser.nickname, role:createdUser.role});
+      toast("Аккаунт создан");
+      go("home");
+    }catch(e){ toast(e.message.includes("Ник")?e.message:"Ошибка: "+e.message); }
+  };
+}
 
-    // ===== ВСПОМОГАТЕЛЬНЫЕ =====
-    function generateId() { let id; do { id = String(Math.floor(10000 + Math.random() * 90000)); } while (users.some(u => u.id === id)); return id; }
-    function genSid(p) { return p + '-' + String(Math.floor(1000 + Math.random() * 9000)); }
-    function now() { return new Date().toLocaleString('ru-RU', { hour12: false }); }
-    function showToast(msg) { const e = document.getElementById('toast'); if (!e) return; e.innerHTML = msg; e.classList.add('show'); clearTimeout(window.tt); window.tt = setTimeout(() => e.classList.remove('show'), 3000); }
-    function openModal(id) { const el = document.getElementById(id); if (el) el.style.display = 'flex'; }
-    function closeModal(id) { const el = document.getElementById(id); if (el) el.style.display = 'none'; }
-    function getUser(id) { return users.find(u => u.id === id); }
-    function getWallet(userId) { if (!wallets[userId]) wallets[userId] = { balance: 0, cardNumber: '0000 0000 0000 0000', blocked: false, blockReason: '', blockExpiry: null, transactions: [] }; return wallets[userId]; }
-    function isBanned(u) { if (!u || !u.banned) return false; if (u.banExpiry && u.banExpiry !== 'forever') { if (new Date(u.banExpiry) > new Date()) return true; u.banned = false; u.banReason = ''; u.banExpiry = null; saveAll(); return false; } return u.banExpiry === 'forever' || u.banned === true; }
-    function statusText(s) { const map = { 'pending': 'На модерации', 'approved': 'Одобрен', 'rejected': 'Отклонён', 'active': 'Активен', 'expired': 'Истёк', 'closed': 'Закрыт', 'new': 'Новый', 'cooking': 'Готовится', 'delivering': 'В пути', 'done': 'Выполнено', 'accepted': 'Принят', 'processing': 'В работе', 'cancelled': 'Отменён', 'denied': 'Отказано', 'completed': 'Завершено' }; return map[s] || s; }
-    function statusClass(s) { const map = { 'pending': 'pending', 'approved': 'approved', 'rejected': 'rejected', 'active': 'active', 'expired': 'cancelled', 'closed': 'closed', 'new': 'new', 'cooking': 'processing', 'delivering': 'processing', 'done': 'done', 'accepted': 'accepted', 'processing': 'processing', 'cancelled': 'cancelled', 'denied': 'denied', 'completed': 'done' }; return map[s] || 'new'; }
-    function applyPromo(code, userId, service) {
-        const promo = promoCodes.find(p => p.code.toUpperCase() === code.toUpperCase());
-        if (!promo) { showToast('❌ Промокод не найден'); return null; }
-        if (new Date(promo.validUntil) < new Date()) { showToast('❌ Промокод истёк'); return null; }
-        if (promo.usedCount >= promo.maxActivations) { showToast('❌ Промокод исчерпан'); return null; }
-        if (promo.usedBy.includes(userId)) { showToast('❌ Вы уже использовали этот промокод'); return null; }
-        if (promo.service !== 'all' && promo.service !== service) { showToast('❌ Промокод не подходит для этой услуги'); return null; }
-        promo.usedCount++;
-        promo.usedBy.push(userId);
-        saveAll();
-        return promo.discount;
-    }
-    function calculateExpiry(value, unit) { const now = new Date(); switch(unit) { case 'minutes': now.setMinutes(now.getMinutes() + parseInt(value)); break; case 'hours': now.setHours(now.getHours() + parseInt(value)); break; case 'days': now.setDate(now.getDate() + parseInt(value)); break; case 'months': now.setMonth(now.getMonth() + parseInt(value)); break; case 'years': now.setFullYear(now.getFullYear() + parseInt(value)); break; default: now.setDate(now.getDate() + parseInt(value)); } return now.toLocaleString('ru-RU'); }
-    function getUnitLabel(unit) { const map = { 'minutes': 'мин', 'hours': 'ч', 'days': 'дн', 'months': 'мес', 'years': 'лет' }; return map[unit] || 'дн'; }
-
-    // ===== АВТОРИЗАЦИЯ =====
-    document.querySelectorAll('[data-tab]').forEach(b => {
-        if (b) {
-            b.addEventListener('click', function() {
-                document.querySelectorAll('[data-tab]').forEach(x => x.classList.remove('active'));
-                this.classList.add('active');
-                document.querySelectorAll('.auth-form').forEach(x => x.classList.remove('active'));
-                const formId = 'form' + this.dataset.tab.charAt(0).toUpperCase() + this.dataset.tab.slice(1);
-                const el = document.getElementById(formId);
-                if (el) el.classList.add('active');
-            });
-        }
+// ================== ГЛАВНАЯ ==================
+function viewHome(s){
+  return `
+  <div class="row" style="margin-bottom:8px">
+    <h1 style="margin:0">Привет, ${esc(s.nickname)}</h1>
+    <button class="small secondary" id="btnLogout" style="width:auto">Выйти</button>
+  </div>
+  <div class="card">
+    <div class="muted">Мой ID (нажми, чтобы скопировать):</div>
+    <div class="item-title" id="myId" style="cursor:pointer">${esc(s.userId)}</div>
+  </div>
+  <div class="tabs">
+    <button class="active" id="tabMy">Мои</button>
+    <button id="tabInbox">Полученные</button>
+    <button id="tabSent">Отправленные</button>
+    ${s.role==="admin" ? '<button id="tabAdmin">Админ</button>' : ''}
+  </div>
+  <div class="card">
+    <h2>Новый виш-лист</h2>
+    <input id="newTitle" placeholder="Заголовок">
+    <input id="newNote" placeholder="Пометка (необязательно)">
+    <button id="btnCreate">Создать</button>
+  </div>
+  <div id="listsWrap"><div class="muted">Загрузка…</div></div>`;
+}
+async function loadMyLists(s){
+  try{
+    const data = await getUserData(s.userId);
+    const wrap = $("listsWrap");
+    if(!wrap) return;
+    const lists = data.wishlists.filter(l=>!l.deleted);
+    if(!lists.length){ wrap.innerHTML = '<div class="muted">Пока нет виш-листов</div>'; return; }
+    lists.sort((a,b)=> (b.pinned?1:0)-(a.pinned?1:0) || (b.createdAt||"").localeCompare(a.createdAt||""));
+    wrap.innerHTML = lists.map(l=>`
+      <div class="card">
+        <div class="item-title">${l.pinned?'📌 ':''}${esc(l.title)}</div>
+        <div class="item-meta">${esc(l.wishlistId)} • создан ${fmtDate(l.createdAt)} • изменён ${fmtDate(l.updatedAt)}</div>
+        ${l.note?`<div class="item-meta">${esc(l.note)}</div>`:''}
+        <div class="row" style="margin-top:8px">
+          <button class="small" data-open="${l.wishlistId}">Открыть</button>
+          <button class="small secondary" data-pin="${l.wishlistId}">${l.pinned?'Открепить':'Закрепить'}</button>
+          <button class="small secondary" data-share="${l.wishlistId}">Поделиться</button>
+          <button class="small danger" data-del="${l.wishlistId}">Удалить</button>
+        </div>
+      </div>`).join("");
+    wrap.querySelectorAll("[data-open]").forEach(b=>b.onclick=()=>go("wishlist",{id:b.dataset.open}));
+    wrap.querySelectorAll("[data-pin]").forEach(b=>b.onclick=async()=>{
+      await mutateBin(BIN_DATA, obj=>{ normData(obj);
+        const u = obj.users[s.userId]; if(!u) return obj;
+        const l=u.wishlists.find(x=>x.wishlistId===b.dataset.pin);
+        if(l) l.pinned=!l.pinned; return obj; });
+      loadMyLists(s);
     });
-
-    const loginForm = document.getElementById('loginForm');
-    if (loginForm) {
-        loginForm.addEventListener('submit', function(e) {
-            e.preventDefault();
-            const email = document.getElementById('loginEmail')?.value?.trim() || '';
-            const pass = document.getElementById('loginPassword')?.value?.trim() || '';
-            const rem = document.getElementById('rememberMe')?.checked || false;
-            const err = document.getElementById('loginError');
-            const user = users.find(u => u.email.toLowerCase() === email.toLowerCase() && u.password === pass);
-            if (!user) { if (err) { err.textContent = '❌ Неверный email или пароль'; err.classList.add('show'); } return; }
-            if (isBanned(user)) { if (err) { err.textContent = '🚫 Аккаунт забанен. Причина: ' + (user.banReason || '—'); err.classList.add('show'); } return; }
-            if (err) err.classList.remove('show');
-            currentUser = user;
-            realAdminUser = null; // при обычном входе сбрасываем "эмуляцию"
-            if (rem) localStorage.setItem('ad_remember', JSON.stringify({ id: user.id }));
-            else localStorage.removeItem('ad_remember');
-            sessionStorage.setItem('ad_session', JSON.stringify({ id: user.id }));
-            showMain();
-        });
-    }
-
-    const registerForm = document.getElementById('registerForm');
-    if (registerForm) {
-        registerForm.addEventListener('submit', async function(e) {
-            e.preventDefault();
-            const fio = document.getElementById('regFio')?.value?.trim() || '';
-            const email = document.getElementById('regEmail')?.value?.trim() || '';
-            const pass = document.getElementById('regPassword')?.value?.trim() || '';
-            const agree = document.getElementById('regAgreement')?.checked || false;
-            const err = document.getElementById('registerError');
-            if (!agree) { if (err) { err.textContent = '❌ Примите соглашение'; err.classList.add('show'); } return; }
-            if (users.some(u => u.email.toLowerCase() === email.toLowerCase())) { if (err) { err.textContent = '❌ Email уже зарегистрирован'; err.classList.add('show'); } return; }
-            if (pass.length < 6) { if (err) { err.textContent = '❌ Пароль минимум 6 символов'; err.classList.add('show'); } return; }
-            const nu = { id: generateId(), fio, email, password: pass, role: 'user', status: 'Пользователь', banned: false, banReason: '', banExpiry: null };
-            users.push(nu);
-            wallets[nu.id] = { balance: 0, cardNumber: '0000 0000 0000 0000', blocked: false, blockReason: '', blockExpiry: null, transactions: [] };
-            await saveAll();
-            if (err) err.classList.remove('show');
-            showToast('✅ Аккаунт создан! Войдите.');
-            const loginTab = document.querySelector('[data-tab="login"]');
-            if (loginTab) loginTab.click();
-            const loginEmail = document.getElementById('loginEmail');
-            if (loginEmail) loginEmail.value = email;
-        });
-    }
-
-    function checkRemember() {
-        const d = localStorage.getItem('ad_remember');
-        if (!d) return false;
-        try {
-            const data = JSON.parse(d);
-            const user = users.find(u => u.id === data.id);
-            if (user && !isBanned(user)) {
-                const checkUserName = document.getElementById('checkUserName');
-                const checkUserEmail = document.getElementById('checkUserEmail');
-                const checkAvatar = document.getElementById('checkAvatar');
-                const checkUserOverlay = document.getElementById('checkUserOverlay');
-                if (checkUserName) checkUserName.textContent = user.fio;
-                if (checkUserEmail) checkUserEmail.textContent = user.email;
-                if (checkAvatar) checkAvatar.textContent = user.fio.charAt(0).toUpperCase();
-                if (checkUserOverlay) checkUserOverlay.classList.add('active');
-                const checkYes = document.getElementById('checkYes');
-                if (checkYes) {
-                    checkYes.onclick = function() {
-                        const overlay = document.getElementById('checkUserOverlay');
-                        if (overlay) overlay.classList.remove('active');
-                        currentUser = user;
-                        realAdminUser = null;
-                        sessionStorage.setItem('ad_session', JSON.stringify({ id: user.id }));
-                        showMain();
-                    };
-                }
-                const checkNo = document.getElementById('checkNo');
-                if (checkNo) {
-                    checkNo.onclick = function() {
-                        const overlay = document.getElementById('checkUserOverlay');
-                        if (overlay) overlay.classList.remove('active');
-                        localStorage.removeItem('ad_remember');
-                        showAuth();
-                    };
-                }
-                return true;
-            }
-        } catch (e) {}
-        return false;
-    }
-
-    function showAuth() {
-        const authPage = document.getElementById('authPage');
-        const mainPage = document.getElementById('mainPage');
-        const panelsContainer = document.getElementById('panelsContainer');
-        if (authPage) authPage.style.display = 'flex';
-        if (mainPage) mainPage.classList.remove('active');
-        if (panelsContainer) panelsContainer.classList.remove('active');
-        document.querySelectorAll('.service-panel').forEach(p => p.classList.remove('active'));
-        if (refreshInterval) { clearInterval(refreshInterval); refreshInterval = null; }
-    }
-
-    function showMain() {
-        const authPage = document.getElementById('authPage');
-        const mainPage = document.getElementById('mainPage');
-        const panelsContainer = document.getElementById('panelsContainer');
-        const headerUserName = document.getElementById('headerUserName');
-        const headerUserRole = document.getElementById('headerUserRole');
-        const headerAvatar = document.getElementById('headerAvatar');
-
-        if (authPage) authPage.style.display = 'none';
-        if (mainPage) mainPage.classList.add('active');
-        if (panelsContainer) panelsContainer.classList.remove('active');
-        document.querySelectorAll('.service-panel').forEach(p => p.classList.remove('active'));
-
-        if (headerUserName && currentUser) headerUserName.textContent = currentUser.fio;
-        if (headerUserRole && currentUser) headerUserRole.textContent = currentUser.role === 'admin' ? '👑 Админ' : 'Пользователь';
-        if (headerAvatar && currentUser) headerAvatar.textContent = currentUser.fio.charAt(0).toUpperCase();
-
-        generateSections();
-        renderAll();
-        initButtons();
-        startAutoRefresh();
-
-        if (currentUser.role !== 'admin') {
-            setTimeout(() => {
-                openModal('modalScanQR');
-                startQRScanner();
-            }, 500);
-        }
-    }
-
-    // ===== АВТООБНОВЛЕНИЕ =====
-    function startAutoRefresh() {
-        if (refreshInterval) clearInterval(refreshInterval);
-        refreshInterval = setInterval(async function() {
-            try {
-                const oData = await readBin(ORDERS_BIN_ID);
-                if (oData.orders) {
-                    orders = oData.orders;
-                    if (!orders.food) orders.food = [];
-                    if (!orders.cleaning) orders.cleaning = [];
-                    if (!orders.massage) orders.massage = [];
-                    if (!orders.applications) orders.applications = [];
-                    if (!orders.vacancies) orders.vacancies = [];
-                    if (!orders.roomVisits) orders.roomVisits = [];
-                    if (!orders.passes) orders.passes = [];
-                    if (!orders.subscriptions) orders.subscriptions = [];
-                    if (!orders.supportTickets) orders.supportTickets = [];
-                }
-                if (oData.wallets) wallets = oData.wallets;
-                if (oData.cards) cards = oData.cards;
-                if (oData.promoCodes) promoCodes = oData.promoCodes;
-                if (oData.chats) chats = oData.chats;
-                if (oData.messages) messages = oData.messages;
-                renderAll();
-                const panelsContainer = document.getElementById('panelsContainer');
-                if (panelsContainer && panelsContainer.classList.contains('active')) {
-                    const activePanel = document.querySelector('.service-panel.active');
-                    if (activePanel) {
-                        const panelId = activePanel.id.replace('panel-', '');
-                        if (panelId === 'admin') renderAdmin();
-                        if (panelId === 'subscription') renderSubscriptions();
-                        if (panelId === 'pass') renderPass();
-                        if (panelId === 'history') renderHistory();
-                        if (panelId === 'messenger') renderMessenger();
-                    }
-                }
-            } catch(e) { console.error('❌ Ошибка автообновления:', e); }
-        }, 1000);
-    }
-
-    // ===== НАВИГАЦИЯ =====
-    const sections = [
-        { id: 'food', icon: '🍕', title: 'Еда', desc: 'Заказать' },
-        { id: 'work', icon: '💼', title: 'Работа', desc: 'Вакансии' },
-        { id: 'cleaning', icon: '🧹', title: 'Уборка', desc: 'Заказать' },
-        { id: 'massage', icon: '💆', title: 'Массаж', desc: 'Записаться' },
-        { id: 'history', icon: '📋', title: 'История', desc: 'Все заказы' },
-        { id: 'messenger', icon: '💬', title: 'Мессенджер', desc: 'Общение' },
-        { id: 'profile', icon: '👤', title: 'Профиль', desc: 'Личные данные' },
-        { id: 'support', icon: '🆘', title: 'Поддержка', desc: 'Написать' },
-        { id: 'wallet', icon: '💰', title: 'Кошелёк', desc: 'Баланс' },
-        { id: 'bank', icon: '💳', title: 'Банк', desc: 'Карты и QR' },
-        { id: 'roomvisit', icon: '🚪', title: 'Посещение комнаты', desc: 'Заявки на вход' },
-        { id: 'pass', icon: '🎫', title: 'Пропуска', desc: 'Заказать пропуск' },
-        { id: 'subscription', icon: '📅', title: 'Абонементы', desc: 'Заказать' },
-        { id: 'admin', icon: '👑', title: 'Админка', desc: 'Управление', badge: 'Только админ' }
-    ];
-
-    function generateSections() {
-        const grid = document.getElementById('sectionsGrid');
-        if (!grid) return;
-        grid.innerHTML = '';
-        sections.forEach(sec => {
-            if (sec.id === 'admin' && currentUser.role !== 'admin' && !realAdminUser) return;
-            const card = document.createElement('div');
-            card.className = 'section-card';
-            card.dataset.section = sec.id;
-            card.innerHTML = `
-                <div class="section-image" style="background:linear-gradient(135deg,#fef3c7,#fde68a);">${sec.icon}</div>
-                <div class="section-info">
-                    <h3>${sec.icon} ${sec.title}</h3>
-                    <p>${sec.desc}</p>
-                    ${sec.badge ? `<span class="section-badge">${sec.badge}</span>` : ''}
-                </div>
-            `;
-            card.addEventListener('click', function() {
-                const secId = this.dataset.section;
-                if (secId === 'admin' && currentUser.role !== 'admin') {
-                    openModal('modalAdminCode');
-                    return;
-                }
-                showPanel(secId);
-            });
-            grid.appendChild(card);
-        });
-        // Если мы "внутри" чужого аккаунта — показываем кнопку возврата
-        if (realAdminUser) {
-            const returnCard = document.createElement('div');
-            returnCard.className = 'section-card';
-            returnCard.style.borderColor = '#d4af37';
-            returnCard.innerHTML = `
-                <div class="section-image" style="background:linear-gradient(135deg,#d1fae5,#a7f3d0);">↩️</div>
-                <div class="section-info">
-                    <h3>↩️ Вернуться в админа</h3>
-                    <p>Вы сейчас в аккаунте: ${currentUser.fio}</p>
-                </div>
-            `;
-            returnCard.addEventListener('click', returnToAdmin);
-            grid.appendChild(returnCard);
-        }
-    }
-
-    function returnToAdmin() {
-        if (!realAdminUser) return;
-        currentUser = realAdminUser;
-        realAdminUser = null;
-        sessionStorage.setItem('ad_session', JSON.stringify({ id: currentUser.id }));
-        showToast('✅ Возврат в аккаунт администратора');
-        showMain();
-        showPanel('admin');
-    }
-
-    function showPanel(panelId) {
-        const mainPage = document.getElementById('mainPage');
-        const panelsContainer = document.getElementById('panelsContainer');
-        if (mainPage) mainPage.classList.remove('active');
-        if (panelsContainer) panelsContainer.classList.add('active');
-        document.querySelectorAll('.service-panel').forEach(p => p.classList.remove('active'));
-        const el = document.getElementById('panel-' + panelId);
-        if (el) el.classList.add('active');
-        renderAll();
-        if (panelId === 'admin') renderAdmin();
-        if (panelId === 'subscription') renderSubscriptions();
-        if (panelId === 'pass') renderPass();
-        if (panelId === 'support') renderSupport();
-        if (panelId === 'profile') renderProfile();
-        if (panelId === 'wallet') renderWallet();
-        if (panelId === 'bank') renderBank();
-        if (panelId === 'roomvisit') renderRoomVisit();
-        if (panelId === 'history') renderHistory();
-        if (panelId === 'messenger') renderMessenger();
-    }
-
-    function goBack() {
-        const mainPage = document.getElementById('mainPage');
-        const panelsContainer = document.getElementById('panelsContainer');
-        if (mainPage) mainPage.classList.add('active');
-        if (panelsContainer) panelsContainer.classList.remove('active');
-        document.querySelectorAll('.service-panel').forEach(p => p.classList.remove('active'));
-        renderAll();
-    }
-
-    document.addEventListener('click', function(e) {
-        const backBtn = e.target.closest('[data-back]');
-        if (backBtn) { e.preventDefault(); goBack(); }
-        const logoutBtn = e.target.closest('#logoutBtn');
-        if (logoutBtn) {
-            sessionStorage.removeItem('ad_session');
-            localStorage.removeItem('ad_remember');
-            currentUser = null;
-            realAdminUser = null;
-            if (refreshInterval) { clearInterval(refreshInterval); refreshInterval = null; }
-            showAuth();
-        }
+    wrap.querySelectorAll("[data-share]").forEach(b=>b.onclick=()=>go("share",{id:b.dataset.share}));
+    wrap.querySelectorAll("[data-del]").forEach(b=>b.onclick=async()=>{
+      if(!confirm("Пометить виш-лист как удалённый? (данные сохранятся)")) return;
+      await mutateBin(BIN_DATA, obj=>{ normData(obj);
+        const u = obj.users[s.userId]; if(!u) return obj;
+        const l=u.wishlists.find(x=>x.wishlistId===b.dataset.del);
+        if(l) l.deleted=true; return obj; });
+      loadMyLists(s);
     });
-
-    function initButtons() {
-        const btns = {
-            'btnFoodOrder': 'modalFood',
-            'btnWorkVacancy': 'modalVacancy',
-            'btnCleaningOrder': 'modalCleaning',
-            'btnMassageOrder': 'modalMassage',
-            'btnSupportNew': 'modalSupportNew',
-            'btnRoomVisitRequest': 'modalRoomVisitRequest',
-            'btnPassOrder': 'modalPassOrder',
-            'btnSubscriptionOrder': 'modalSubscriptionOrder'
-        };
-        for (const [btnId, modalId] of Object.entries(btns)) {
-            const btn = document.getElementById(btnId);
-            if (btn) btn.addEventListener('click', () => openModal(modalId));
-        }
-        document.querySelectorAll('.modal-close').forEach(btn => {
-            if (btn) {
-                btn.addEventListener('click', function() {
-                    const overlay = this.closest('.modal-overlay');
-                    if (overlay) overlay.style.display = 'none';
-                });
-            }
+  }catch(e){ if($("listsWrap")) $("listsWrap").innerHTML = '<div class="muted">Ошибка: '+esc(e.message)+'</div>'; }
+}
+function bindHome(s){
+  $("btnLogout").onclick = ()=>{ setSession(null); go("login"); };
+  $("myId").onclick = ()=>{ navigator.clipboard?.writeText(s.userId); toast("ID скопирован"); };
+  $("tabInbox").onclick = ()=>go("inbox",{tab:"received"});
+  $("tabSent").onclick = ()=>go("inbox",{tab:"sent"});
+  if(s.role==="admin" && $("tabAdmin")) $("tabAdmin").onclick = ()=>go("admin");
+  $("btnCreate").onclick = async ()=>{
+    const title=$("newTitle").value.trim(), note=$("newNote").value.trim();
+    if(!title) return toast("Введи заголовок");
+    const wlId = uid("wl_");
+    try{
+      await mutateBin(BIN_DATA, obj=>{
+        normData(obj);
+        obj.users[s.userId] = normUser(obj.users[s.userId] || {});
+        obj.users[s.userId].wishlists.push({
+          wishlistId:wlId, title, note, pinned:false, deleted:false,
+          createdAt:nowISO(), updatedAt:nowISO(), lastViewedAt:null, items:[]
         });
-        document.querySelectorAll('.modal-overlay').forEach(overlay => {
-            if (overlay) {
-                overlay.addEventListener('click', function(e) {
-                    if (e.target === this) this.style.display = 'none';
-                });
-            }
-        });
+        return obj;
+      });
+      await mutateBin(BIN_INDEX, obj=>{
+        obj.wishlists = obj.wishlists || [];
+        obj.wishlists.push({ wishlistId:wlId, ownerUserId:s.userId, title, createdAt:nowISO(), updatedAt:nowISO() });
+        return obj;
+      });
+      $("newTitle").value=""; $("newNote").value="";
+      loadMyLists(s);
+    }catch(e){ toast("Ошибка: "+e.message); }
+  };
+  loadMyLists(s);
+}
 
-        document.querySelectorAll('[data-sub-service]').forEach(cb => {
-            cb.addEventListener('change', function() {
-                const paramsDiv = document.getElementById('subServiceParams');
-                const foodParams = document.getElementById('foodParams');
-                const workParams = document.getElementById('workParams');
-                const cleaningParams = document.getElementById('cleaningParams');
-                const massageParams = document.getElementById('massageParams');
-                if (paramsDiv) paramsDiv.style.display = 'block';
-                if (foodParams) foodParams.style.display = document.querySelector('[value="food"]').checked ? 'block' : 'none';
-                if (workParams) workParams.style.display = document.querySelector('[value="work"]').checked ? 'block' : 'none';
-                if (cleaningParams) cleaningParams.style.display = document.querySelector('[value="cleaning"]').checked ? 'block' : 'none';
-                if (massageParams) massageParams.style.display = document.querySelector('[value="massage"]').checked ? 'block' : 'none';
-            });
-        });
-
-        document.getElementById('massageAgreement')?.addEventListener('change', function() {
-            document.getElementById('massageSubmitBtn').disabled = !this.checked;
-        });
-
-        document.getElementById('showAgreement')?.addEventListener('click', function(e) {
-            e.preventDefault();
-            openModal('modalAgreement');
-        });
-        document.getElementById('agreementCloseBtn')?.addEventListener('click', function() {
-            closeModal('modalAgreement');
-        });
-
-        // Мессенджер
-        document.getElementById('sendMessageBtn')?.addEventListener('click', sendMessage);
-        document.getElementById('messageInput')?.addEventListener('keypress', function(e) {
-            if (e.key === 'Enter') sendMessage();
-        });
-        document.getElementById('chatBackBtn')?.addEventListener('click', function() {
-            currentChatId = null;
-            document.getElementById('messengerChats').style.display = 'block';
-            document.getElementById('messengerChatWindow').style.display = 'none';
-            renderMessenger();
-        });
-        document.getElementById('stickerBtn')?.addEventListener('click', function() {
-            const panel = document.getElementById('stickerPanel');
-            if (panel) panel.style.display = panel.style.display === 'none' ? 'block' : 'none';
-            if (panel && panel.style.display === 'block') {
-                const grid = document.getElementById('stickerGrid');
-                if (grid) {
-                    grid.innerHTML = '';
-                    ['😊','😂','❤️','👍','🔥','💯','🎉','🤔','😎','🥳','👋','🙏','💪','🤝','✨'].forEach(e => {
-                        const div = document.createElement('div');
-                        div.className = 'sticker-item';
-                        div.textContent = e;
-                        div.addEventListener('click', async function() {
-                            if (!currentChatId) return;
-                            if (!messages[currentChatId]) messages[currentChatId] = [];
-                            messages[currentChatId].push({ userId: currentUser.id, text: this.textContent, time: now(), file: null, fileType: null });
-                            await saveAll();
-                            renderMessages();
-                            panel.style.display = 'none';
-                        });
-                        grid.appendChild(div);
-                    });
-                }
-            }
-        });
-
-        // === ЗАГРУЗКА ФАЙЛОВ (в base64, чтобы не терялись после перезагрузки) ===
-        document.getElementById('fileInput')?.addEventListener('change', async function(e) {
-            const file = e.target.files[0];
-            if (!file || !currentChatId) return;
-            const MAX_SIZE = 5 * 1024 * 1024; // 5 МБ
-            if (file.size > MAX_SIZE) {
-                showToast('❌ Файл слишком большой (макс. 5 МБ)');
-                this.value = '';
-                return;
-            }
-            const reader = new FileReader();
-            reader.onload = async function(ev) {
-                const dataUrl = ev.target.result;
-                let fileType = 'other';
-                if (file.type.startsWith('image/')) fileType = 'image';
-                else if (file.type.startsWith('audio/')) fileType = 'audio';
-                else if (file.type.startsWith('video/')) fileType = 'video';
-                if (!messages[currentChatId]) messages[currentChatId] = [];
-                messages[currentChatId].push({
-                    userId: currentUser.id,
-                    text: '',
-                    time: now(),
-                    file: dataUrl,
-                    fileName: file.name,
-                    fileType
-                });
-                await saveAll();
-                renderMessages();
-            };
-            reader.onerror = function() { showToast('❌ Ошибка чтения файла'); };
-            reader.readAsDataURL(file);
-            this.value = '';
-        });
-    }
-
-    function sendMessage() {
-        const input = document.getElementById('messageInput');
-        const text = input?.value?.trim();
-        if (!text || !currentChatId) return;
-        if (!messages[currentChatId]) messages[currentChatId] = [];
-        messages[currentChatId].push({ userId: currentUser.id, text, time: now(), file: null, fileType: null });
-        input.value = '';
-        saveAll().then(() => renderMessages());
-    }
-
-    // ===== QR-СКАНЕР (только абонементы) =====
-    let qrScanner = null;
-
-    function startQRScanner() {
-        const readerDiv = document.getElementById('qrScanner');
-        if (!readerDiv) return;
-        readerDiv.innerHTML = '';
-        try {
-            qrScanner = new Html5Qrcode("qrScanner");
-            qrScanner.start(
-                { facingMode: "environment" },
-                { fps: 10, qrbox: { width: 250, height: 250 } },
-                async function(decodedText) {
-                    if (decodedText.startsWith('sub:')) {
-                        const code = decodedText.replace('sub:', '');
-                        const sub = orders.subscriptions.find(s => s.code === code);
-                        if (!sub) { showToast('❌ Абонемент не найден'); return; }
-                        qrScanner.stop();
-                        showQRResult(sub);
-                    }
-                },
-                function(err) {}
-            );
-        } catch(e) { showToast('❌ Ошибка запуска сканера'); }
-    }
-
-    function showQRResult(sub) {
-        const resultDiv = document.getElementById('qrScanResult');
-        if (!resultDiv) return;
-        const user = getUser(sub.userId);
-        const now = new Date();
-        const expiry = new Date(sub.validUntil);
-        const isExpired = now > expiry;
-        let statusText = sub.status === 'closed' ? '🔒 Закрыт' : isExpired ? '⏰ Истёк' : '✅ Активен';
-        let remainingInfo = '';
-        if (sub.remaining) {
-            if (sub.remaining.food) remainingInfo += `<div class="card-detail">🍕 Еда: ${sub.remaining.food.usedOrders||0}/${sub.remaining.food.maxOrders} заказов</div>`;
-            if (sub.remaining.cleaning) remainingInfo += `<div class="card-detail">🧹 Уборка: ${sub.remaining.cleaning.usedCount||0}/${sub.remaining.cleaning.count}</div>`;
-            if (sub.remaining.massage) remainingInfo += `<div class="card-detail">💆 Массаж: ${sub.remaining.massage.usedCount||0}/${sub.remaining.massage.count} сеансов</div>`;
-        }
-        resultDiv.innerHTML = `
-            <div class="card">
-                <div class="card-header"><span class="card-id">${sub.code}</span><span class="card-status status-${isExpired || sub.status === 'closed' ? 'cancelled' : 'active'}">${statusText}</span></div>
-                <div class="card-detail"><strong>Владелец:</strong> ${user ? user.fio : 'Неизвестный'}</div>
-                <div class="card-detail"><strong>Действует до:</strong> ${sub.validUntil}</div>
-                <div class="card-detail"><strong>Услуги:</strong> ${sub.services ? sub.services.join(', ') : '—'}</div>
-                ${remainingInfo}
-                ${sub.extraInfo ? `<div class="card-detail"><strong>Параметры:</strong> ${sub.extraInfo}</div>` : ''}
-                ${sub.closeReason ? `<div class="card-detail" style="color:#a14f4f;"><strong>Закрыт:</strong> ${sub.closeReason}</div>` : ''}
-                ${sub.closedAt ? `<div class="card-detail" style="color:#a14f4f;"><strong>Закрыт:</strong> ${sub.closedAt}</div>` : ''}
-            </div>
-            <button class="btn-sm" onclick="document.getElementById('qrScanResult').innerHTML = ''; closeModal('modalScanQR')">Закрыть</button>
-        `;
-    }
-
-    document.getElementById('skipScanBtn')?.addEventListener('click', function() { closeModal('modalScanQR'); });
-    document.getElementById('closeScanQR')?.addEventListener('click', function() {
-        if (qrScanner) { try { qrScanner.stop(); } catch(e) {} }
-        closeModal('modalScanQR');
-    });
-
-    // ===== КОД АДМИНА (вход по паролю) =====
-    document.getElementById('formAdminCode')?.addEventListener('submit', function(e) {
-        e.preventDefault();
-        const code = document.getElementById('adminCodeInput').value.trim();
-        if (code === ADMIN_SECRET_CODE) {
-            closeModal('modalAdminCode');
-            // Находим админ-аккаунт в системе
-            const admin = users.find(u => u.role === 'admin');
-            if (admin) {
-                realAdminUser = admin;
-                currentUser = admin;
-                sessionStorage.setItem('ad_session', JSON.stringify({ id: admin.id }));
-                showMain();
-                showPanel('admin');
-            } else {
-                showToast('❌ Админ-аккаунт не найден');
-            }
-        } else if (currentUser) {
-            currentUser.banned = true;
-            currentUser.banReason = 'Попытка взлома админа';
-            const banDate = new Date();
-            banDate.setMonth(banDate.getMonth() + 1);
-            currentUser.banExpiry = banDate.toISOString();
-            saveAll();
-            showToast('🚫 Аккаунт заблокирован на месяц за попытку взлома');
-            setTimeout(() => {
-                sessionStorage.removeItem('ad_session');
-                localStorage.removeItem('ad_remember');
-                currentUser = null;
-                showAuth();
-            }, 2000);
-        }
-        this.reset();
-    });
-
-    // ================================================================
-    // РАЗДЕЛ ПРОПУСКОВ
-    // ================================================================
-    document.getElementById('formPassOrder')?.addEventListener('submit', async function(e) {
-        e.preventDefault();
-        const fio = document.getElementById('passFio').value.trim();
-        const address = document.getElementById('passAddress').value.trim();
-        const purpose = document.getElementById('passPurpose').value.trim();
-        const duration = parseInt(document.getElementById('passDuration').value) || 1;
-        const unit = document.getElementById('passDurationUnit').value || 'days';
-        if (!fio || !address || !purpose) { showToast('❌ Заполните все поля'); return; }
-        const passId = genSid('PASS');
-        const newPass = {
-            id: passId, code: passId, userId: currentUser.id, userFio: currentUser.fio,
-            fio, address, purpose, duration, durationUnit: unit,
-            status: 'active', createdAt: now(),
-            validUntil: calculateExpiry(duration, unit),
-            visits: [], actions: [{ action: 'Создан', time: now(), details: `Срок ${duration} ${getUnitLabel(unit)}` }],
-            closeReason: '', tempCloseReason: '', tempCloseUntil: ''
-        };
-        if (!orders.passes) orders.passes = [];
-        orders.passes.push(newPass);
-        await saveAll();
-        renderAll();
-        showToast('✅ Пропуск создан! QR-код готов.');
-        closeModal('modalPassOrder');
-        this.reset();
-    });
-
-    function renderPass() {
-        const container = document.getElementById('passContainer');
-        if (!container) return;
-        if (!orders.passes) orders.passes = [];
-        const items = orders.passes.filter(p => p.userId === currentUser.id);
-        if (!items.length) { container.innerHTML = '<div class="empty-state">Нет пропусков</div>'; return; }
-        container.innerHTML = items.map(p => {
-            let statusHtml = '';
-            if (p.status === 'active') statusHtml = '<span class="card-status status-active">✅ Активен</span>';
-            else if (p.status === 'temp_closed') statusHtml = '<span class="card-status status-processing">⏸️ Временно закрыт</span>';
-            else if (p.status === 'closed') statusHtml = '<span class="card-status status-closed">🔒 Закрыт</span>';
-            else statusHtml = '<span class="card-status status-pending">⏳ На модерации</span>';
-            const now = new Date();
-            const expiryDate = new Date(p.validUntil);
-            let expiryWarning = '';
-            if (p.status === 'active' && expiryDate < now) {
-                expiryWarning = '<div style="color:#a14f4f;font-size:0.8rem;margin-top:4px;">⚠️ Срок действия истёк</div>';
-            }
-            return `
-                <div class="card">
-                    <div class="card-header"><span class="card-id">${p.code}</span>${statusHtml}</div>
-                    <div class="card-detail"><strong>ФИО:</strong> ${p.fio}</div>
-                    <div class="card-detail"><strong>Адрес:</strong> ${p.address}</div>
-                    <div class="card-detail"><strong>Цель:</strong> ${p.purpose}</div>
-                    <div class="card-detail"><strong>Срок:</strong> ${p.duration} ${getUnitLabel(p.durationUnit || 'days')}</div>
-                    <div class="card-detail"><strong>Действует до:</strong> ${p.validUntil}</div>
-                    ${expiryWarning}
-                    ${p.tempCloseReason ? `<div class="card-detail" style="color:#a86f1a;"><strong>Временно закрыт:</strong> ${p.tempCloseReason} (до ${p.tempCloseUntil})</div>` : ''}
-                    ${p.closeReason ? `<div class="card-detail" style="color:#a14f4f;"><strong>Закрыт:</strong> ${p.closeReason}</div>` : ''}
-                    <div class="card-detail" style="font-size:0.7rem;color:#8b97a8;">Создан: ${p.createdAt}</div>
-                    ${p.status === 'active' || p.status === 'temp_closed' ? `
-                        <div style="margin-top:0.5rem;">
-                            <p><strong>QR-код пропуска:</strong></p>
-                            <div id="qrContainerPass_${p.id}" style="display:flex;justify-content:center;margin:0.5rem 0;"></div>
-                            <p style="font-size:0.7rem;color:#8b97a8;">Код: ${p.code}</p>
-                        </div>
-                    ` : ''}
-                    ${p.status === 'closed' ? `
-                        <div style="margin-top:0.5rem;padding:0.5rem;background:#fde8e8;border-radius:12px;color:#a14f4f;font-size:0.8rem;">
-                            ⚠️ Пропуск закрыт. Верните карточку с кодом туда, где выпускали.
-                        </div>
-                    ` : ''}
-                </div>
-            `;
-        }).join('');
-        items.filter(p => p.status === 'active' || p.status === 'temp_closed').forEach(p => {
-            setTimeout(() => {
-                const container = document.getElementById('qrContainerPass_' + p.id);
-                if (container && !container.querySelector('canvas')) {
-                    try {
-                        new QRCode(container, {
-                            text: 'pass:' + p.code,
-                            width: 180, height: 180,
-                            colorDark: "#000000", colorLight: "#ffffff",
-                            correctLevel: QRCode.CorrectLevel.H
-                        });
-                    } catch(e) { container.innerHTML = '<p style="color:#8b97a8;">QR-код</p>'; }
-                }
-            }, 200);
-        });
-    }
-
-    // ================================================================
-    // РАЗДЕЛ АБОНЕМЕНТОВ
-    // ================================================================
-    document.getElementById('formSubscriptionOrder')?.addEventListener('submit', async function(e) {
-        e.preventDefault();
-        const duration = parseInt(document.getElementById('subDuration').value) || 30;
-        const services = Array.from(document.querySelectorAll('[data-sub-service]:checked')).map(cb => cb.value);
-        if (!services.length) { showToast('❌ Выберите хотя бы одну услугу'); return; }
-        let extraInfo = '', params = {};
-        if (services.includes('food')) {
-            const maxOrders = document.getElementById('foodMaxOrders').value;
-            const maxSum = document.getElementById('foodMaxSum').value;
-            params.food = { maxOrders: parseInt(maxOrders) || 0, maxSum: parseInt(maxSum) || 0, usedOrders: 0, usedSum: 0 };
-            extraInfo += `🍕 Еда: ${maxOrders || '—'} заказов, ${maxSum || '—'} ₽; `;
-        }
-        if (services.includes('work')) {
-            const time = document.getElementById('workTimeFirst').value;
-            params.work = { timeFirst: parseInt(time) || 0 };
-            extraInfo += `💼 Работа: ${time || '—'} ч; `;
-        }
-        if (services.includes('cleaning')) {
-            const freeTime = document.getElementById('cleanFreeTime').value;
-            const count = document.getElementById('cleanCount').value;
-            params.cleaning = { freeTime: parseInt(freeTime) || 0, count: parseInt(count) || 0, usedCount: 0, usedTime: 0 };
-            extraInfo += `🧹 Уборка: ${freeTime || '—'} мин, ${count || '—'} раз; `;
-        }
-        if (services.includes('massage')) {
-            const freeTime = document.getElementById('massageFreeTime').value;
-            const sessionTime = document.getElementById('massageSessionTime').value;
-            const count = document.getElementById('massageCount').value;
-            params.massage = { freeTime: parseInt(freeTime) || 0, sessionTime: parseInt(sessionTime) || 0, count: parseInt(count) || 0, usedCount: 0, usedTime: 0 };
-            extraInfo += `💆 Массаж: ${freeTime || '—'} мин, сеанс ${sessionTime || '—'} мин, ${count || '—'} раз; `;
-        }
-        const subId = genSid('SUB');
-        const newSub = {
-            id: subId, code: subId, userId: currentUser.id, userFio: currentUser.fio,
-            services, duration, params, remaining: JSON.parse(JSON.stringify(params)),
-            extraInfo, status: 'pending', createdAt: now(),
-            validUntil: new Date(Date.now() + duration * 86400000).toLocaleString('ru-RU'),
-            price: null, adminComment: '', replyHours: 24, closeReason: '', closedAt: null
-        };
-        if (!orders.subscriptions) orders.subscriptions = [];
-        orders.subscriptions.push(newSub);
-        await saveAll();
-        renderAll();
-        showToast('✅ Заявка на абонемент отправлена!');
-        closeModal('modalSubscriptionOrder');
-        this.reset();
-        document.getElementById('subServiceParams').style.display = 'none';
-        document.querySelectorAll('[data-sub-service]').forEach(cb => cb.checked = false);
-    });
-
-    function renderSubscriptions() {
-        const container = document.getElementById('subscriptionContainer');
-        if (!container) return;
-        if (!orders.subscriptions) orders.subscriptions = [];
-        const items = orders.subscriptions.filter(s => s.userId === currentUser.id);
-        if (!items.length) { container.innerHTML = '<div class="empty-state">Нет абонементов</div>'; return; }
-        container.innerHTML = items.map(s => {
-            const now = new Date();
-            const expiry = new Date(s.validUntil);
-            const isExpired = now > expiry && s.status !== 'closed';
-            let statusHtml = '';
-            if (s.status === 'pending') statusHtml = '<span class="card-status status-pending">⏳ На модерации</span>';
-            else if (s.status === 'closed') statusHtml = '<span class="card-status status-closed">🔒 Закрыт</span>';
-            else if (isExpired) statusHtml = '<span class="card-status status-cancelled">⏰ Истёк</span>';
-            else if (s.status === 'approved') statusHtml = '<span class="card-status status-approved">✅ Активен</span>';
-            else if (s.status === 'rejected') statusHtml = '<span class="card-status status-rejected">❌ Отклонён</span>';
-            let remainingHtml = '';
-            if (s.remaining) {
-                if (s.remaining.food) remainingHtml += `<div class="card-detail">🍕 Еда: ${s.remaining.food.usedOrders||0}/${s.remaining.food.maxOrders} заказов, ${s.remaining.food.usedSum||0}/${s.remaining.food.maxSum} ₽</div>`;
-                if (s.remaining.cleaning) remainingHtml += `<div class="card-detail">🧹 Уборка: ${s.remaining.cleaning.usedCount||0}/${s.remaining.cleaning.count}, время ${s.remaining.cleaning.usedTime||0}/${s.remaining.cleaning.freeTime} мин</div>`;
-                if (s.remaining.massage) remainingHtml += `<div class="card-detail">💆 Массаж: ${s.remaining.massage.usedCount||0}/${s.remaining.massage.count} сеансов, время ${s.remaining.massage.usedTime||0}/${s.remaining.massage.freeTime} мин</div>`;
-            }
-            return `
-                <div class="card">
-                    <div class="card-header"><span class="card-id">${s.code}</span>${statusHtml}</div>
-                    <div class="card-detail"><strong>Услуги:</strong> ${s.services ? s.services.join(', ') : '—'}</div>
-                    <div class="card-detail"><strong>Срок:</strong> ${s.duration} дней</div>
-                    <div class="card-detail"><strong>Действует до:</strong> ${s.validUntil}</div>
-                    ${remainingHtml}
-                    ${s.extraInfo ? `<div class="card-detail"><strong>Параметры:</strong> ${s.extraInfo}</div>` : ''}
-                    ${s.price ? `<div class="card-detail"><strong>Цена:</strong> ${s.price} ₽</div>` : ''}
-                    ${s.adminComment ? `<div class="card-detail" style="color:#b8962e;"><strong>Комментарий:</strong> ${s.adminComment}</div>` : ''}
-                    ${s.closeReason ? `<div class="card-detail" style="color:#a14f4f;"><strong>Закрыт:</strong> ${s.closeReason}</div>` : ''}
-                    ${s.closedAt ? `<div class="card-detail" style="color:#a14f4f;"><strong>Закрыт:</strong> ${s.closedAt}</div>` : ''}
-                    <div class="card-detail" style="font-size:0.7rem;color:#8b97a8;">Создан: ${s.createdAt}</div>
-                    ${s.status === 'approved' ? `
-                        <div style="margin-top:0.5rem;">
-                            <p><strong>QR-код абонемента:</strong></p>
-                            <div id="qrContainerSub_${s.id}" style="display:flex;justify-content:center;margin:0.5rem 0;"></div>
-                        </div>
-                    ` : ''}
-                </div>
-            `;
-        }).join('');
-        items.filter(s => s.status === 'approved').forEach(s => {
-            setTimeout(() => {
-                const container = document.getElementById('qrContainerSub_' + s.id);
-                if (container && !container.querySelector('canvas')) {
-                    try {
-                        new QRCode(container, {
-                            text: 'sub:' + s.code,
-                            width: 180, height: 180,
-                            colorDark: "#000000", colorLight: "#ffffff",
-                            correctLevel: QRCode.CorrectLevel.H
-                        });
-                    } catch(e) { container.innerHTML = '<p style="color:#8b97a8;">QR-код</p>'; }
-                }
-            }, 200);
-        });
-    }
-
-    // ================================================================
-    // АДМИН-ПАНЕЛЬ
-    // ================================================================
-    document.querySelectorAll('[id^="adminTab"]').forEach(btn => {
-        if (btn) {
-            btn.addEventListener('click', function() {
-                adminCurrentTab = this.id.replace('adminTab', '').toLowerCase();
-                renderAdmin();
-            });
-        }
-    });
-
-    function renderAdmin() {
-        if (currentUser.role !== 'admin') return;
-        const container = document.getElementById('adminContent');
-        if (!container) return;
-        let content = '';
-        switch (adminCurrentTab) {
-            case 'subscriptions': content += renderAdminSubscriptions(); break;
-            case 'applications': content += renderAdminApplications(); break;
-            case 'users': content += renderAdminUsers(); break;
-            case 'support': content += renderAdminSupport(); break;
-            case 'history': content += renderAdminHistory(); break;
-            default: content += renderAdminSubscriptions();
-        }
-        container.innerHTML = content;
-        bindAdminEvents(container);
-    }
-
-    function renderAdminSubscriptions() {
-        if (!orders.subscriptions) orders.subscriptions = [];
-        const subs = orders.subscriptions;
-        if (!subs.length) return '<div class="empty-state">Нет абонементов</div>';
-        let html = '<h3>📅 Все абонементы</h3><div class="cards-grid">';
-        subs.forEach(s => {
-            const user = getUser(s.userId);
-            const now = new Date();
-            const expiry = new Date(s.validUntil);
-            const isExpired = now > expiry && s.status !== 'closed';
-            let statusText = '';
-            if (s.status === 'pending') statusText = '⏳ На модерации';
-            else if (s.status === 'closed') statusText = '🔒 Закрыт';
-            else if (isExpired) statusText = '⏰ Истёк';
-            else if (s.status === 'approved') statusText = '✅ Активен';
-            else if (s.status === 'rejected') statusText = '❌ Отклонён';
-            let remainingHtml = '';
-            if (s.remaining) {
-                if (s.remaining.food) remainingHtml += `<div class="card-detail">🍕 Еда: ${s.remaining.food.usedOrders||0}/${s.remaining.food.maxOrders}</div>`;
-                if (s.remaining.cleaning) remainingHtml += `<div class="card-detail">🧹 Уборка: ${s.remaining.cleaning.usedCount||0}/${s.remaining.cleaning.count}</div>`;
-                if (s.remaining.massage) remainingHtml += `<div class="card-detail">💆 Массаж: ${s.remaining.massage.usedCount||0}/${s.remaining.massage.count}</div>`;
-            }
-            html += `
-                <div class="card">
-                    <div class="card-header"><span class="card-id">${s.code}</span><span class="card-status status-${s.status === 'closed' ? 'closed' : isExpired ? 'cancelled' : s.status}">${statusText}</span></div>
-                    <div class="card-detail"><strong>Пользователь:</strong> ${user ? user.fio : s.userFio} (${s.userId})</div>
-                    <div class="card-detail"><strong>Баланс:</strong> ${user ? getWallet(user.id).balance + ' ₽' : '—'}</div>
-                    <div class="card-detail"><strong>Услуги:</strong> ${s.services ? s.services.join(', ') : '—'}</div>
-                    <div class="card-detail"><strong>Действует до:</strong> ${s.validUntil}</div>
-                    ${remainingHtml}
-                    ${s.price ? `<div class="card-detail"><strong>Цена:</strong> ${s.price} ₽</div>` : ''}
-                    ${s.adminComment ? `<div class="card-detail" style="color:#b8962e;"><strong>Комментарий:</strong> ${s.adminComment}</div>` : ''}
-                    ${s.closeReason ? `<div class="card-detail" style="color:#a14f4f;"><strong>Закрыт:</strong> ${s.closeReason}</div>` : ''}
-                    ${s.closedAt ? `<div class="card-detail" style="color:#a14f4f;"><strong>Закрыт:</strong> ${s.closedAt}</div>` : ''}
-                    <div class="card-actions">
-                        ${s.status === 'pending' ? `
-                            <button class="btn-sm green" data-sub-reply="${subs.indexOf(s)}">💬 Ответить</button>
-                            <button class="btn-sm danger" data-sub-reject="${subs.indexOf(s)}">❌ Отклонить</button>
-                        ` : ''}
-                        ${s.status === 'approved' ? `
-                            <button class="btn-sm danger" data-sub-close="${s.code}">🔒 Закрыть абонемент</button>
-                        ` : ''}
-                        ${s.status === 'closed' ? `<div style="color:#a14f4f;font-size:0.8rem;">Закрыт ${s.closedAt}</div>` : ''}
-                    </div>
-                </div>
-            `;
-        });
-        html += '</div>';
-        return html;
-    }
-
-    function renderAdminApplications() {
-        let allOrders = [];
-        if (orders.food) orders.food.forEach(o => allOrders.push({ ...o, typeLabel: '🍕 Еда' }));
-        if (orders.cleaning) orders.cleaning.forEach(o => allOrders.push({ ...o, typeLabel: '🧹 Уборка' }));
-        if (orders.massage) orders.massage.forEach(o => allOrders.push({ ...o, typeLabel: '💆 Массаж' }));
-        if (orders.subscriptions) orders.subscriptions.forEach(o => allOrders.push({ ...o, typeLabel: '📅 Абонемент' }));
-        if (orders.roomVisits) orders.roomVisits.forEach(o => allOrders.push({ ...o, typeLabel: '🚪 Посещение' }));
-        if (orders.passes) orders.passes.forEach(o => allOrders.push({ ...o, typeLabel: '🎫 Пропуск' }));
-        const pending = allOrders.filter(o => o.status === 'pending');
-        const processed = allOrders.filter(o => o.status !== 'pending');
-        let html = '<h3>📋 Новые заявки</h3><div class="cards-grid">';
-        if (!pending.length) { html += '<div class="empty-state">Нет новых заявок</div>'; }
-        else {
-            pending.forEach(o => {
-                const user = getUser(o.userId);
-                html += `
-                    <div class="card">
-                        <div class="card-header"><span class="card-id">${o.id}</span><span class="card-status status-pending">⏳ Ожидает</span></div>
-                        <div class="card-detail"><strong>Тип:</strong> ${o.typeLabel}</div>
-                        <div class="card-detail"><strong>Пользователь:</strong> ${user ? user.fio : o.userFio}</div>
-                        <div class="card-detail"><strong>Баланс:</strong> ${user ? getWallet(user.id).balance + ' ₽' : '—'}</div>
-                        ${o.dish ? `<div class="card-detail"><strong>Блюдо:</strong> ${o.dish}</div>` : ''}
-                        ${o.room ? `<div class="card-detail"><strong>Комната:</strong> ${o.room}</div>` : ''}
-                        ${o.qty ? `<div class="card-detail"><strong>Кол-во:</strong> ${o.qty}</div>` : ''}
-                        ${o.sum ? `<div class="card-detail"><strong>Сумма:</strong> ${o.sum} ₽</div>` : ''}
-                        ${o.services ? `<div class="card-detail"><strong>Услуги:</strong> ${o.services.join(', ')}</div>` : ''}
-                        ${o.duration ? `<div class="card-detail"><strong>Срок:</strong> ${o.duration} дней</div>` : ''}
-                        ${o.extraInfo ? `<div class="card-detail"><strong>Параметры:</strong> ${o.extraInfo}</div>` : ''}
-                        ${o.fio ? `<div class="card-detail"><strong>ФИО:</strong> ${o.fio}</div>` : ''}
-                        ${o.address ? `<div class="card-detail"><strong>Адрес:</strong> ${o.address}</div>` : ''}
-                        ${o.purpose ? `<div class="card-detail"><strong>Цель:</strong> ${o.purpose}</div>` : ''}
-                        <div class="card-detail" style="font-size:0.7rem;color:#8b97a8;">${o.time || o.timeCreated || o.createdAt}</div>
-                        <div class="card-actions">
-                            <button class="btn-sm green admin-approve-btn" data-order-id="${o.id}">✅ Одобрить</button>
-                            <button class="btn-sm danger admin-reject-btn" data-order-id="${o.id}">❌ Отклонить</button>
-                            ${o.typeLabel === '📅 Абонемент' ? `
-                                <button class="btn-sm gold" data-sub-reply="${orders.subscriptions.indexOf(o)}">💬 Ответить</button>
-                            ` : ''}
-                        </div>
-                    </div>
-                `;
-            });
-        }
-        html += '</div><h3 style="margin-top:2rem;">📋 Обработанные</h3><div class="cards-grid">';
-        if (!processed.length) { html += '<div class="empty-state">Нет обработанных заявок</div>'; }
-        else {
-            processed.forEach(o => {
-                const user = getUser(o.userId);
-                const statusCls = o.status === 'approved' || o.status === 'active' ? 'approved' : 'rejected';
-                html += `
-                    <div class="card">
-                        <div class="card-header"><span class="card-id">${o.id}</span><span class="card-status status-${statusCls}">${o.status === 'approved' || o.status === 'active' ? '✅ Одобрен' : '❌ ' + statusText(o.status)}</span></div>
-                        <div class="card-detail"><strong>Тип:</strong> ${o.typeLabel}</div>
-                        <div class="card-detail"><strong>Пользователь:</strong> ${user ? user.fio : o.userFio}</div>
-                        ${o.price ? `<div class="card-detail"><strong>Цена:</strong> ${o.price} ₽</div>` : ''}
-                        ${o.rejectReason ? `<div class="card-detail" style="color:#a14f4f;"><strong>Причина:</strong> ${o.rejectReason}</div>` : ''}
-                        ${o.adminComment ? `<div class="card-detail" style="color:#b8962e;"><strong>Комментарий:</strong> ${o.adminComment}</div>` : ''}
-                        ${o.closeReason ? `<div class="card-detail" style="color:#a14f4f;"><strong>Закрыт:</strong> ${o.closeReason}</div>` : ''}
-                        <div class="card-detail" style="font-size:0.7rem;color:#8b97a8;">${o.time || o.timeCreated || o.createdAt}</div>
-                        ${o.status === 'approved' && o.typeLabel === '📅 Абонемент' ? `
-                            <div style="margin-top:0.5rem;">
-                                <p><strong>QR-код:</strong></p>
-                                <div id="qrContainerAdminSub_${o.id}" style="display:flex;justify-content:center;margin:0.5rem 0;"></div>
-                            </div>
-                        ` : ''}
-                        ${o.status === 'approved' && o.typeLabel === '🎫 Пропуск' ? `
-                            <div style="margin-top:0.5rem;">
-                                <p><strong>QR-код:</strong></p>
-                                <div id="qrContainerAdminPass_${o.id}" style="display:flex;justify-content:center;margin:0.5rem 0;"></div>
-                            </div>
-                        ` : ''}
-                    </div>
-                `;
-            });
-        }
-        html += '</div>';
-        return html;
-    }
-
-    // === АДМИН: СПИСОК ПОЛЬЗОВАТЕЛЕЙ С ПАРОЛЯМИ И КНОПКОЙ ВХОДА ===
-    function renderAdminUsers() {
-        if (!users.length) return '<div class="empty-state">Нет пользователей</div>';
-        let html = '<h3>👥 Все пользователи</h3><div class="cards-grid">';
-        users.forEach(u => {
-            const wallet = getWallet(u.id);
-            const isRealAdmin = u.role === 'admin';
-            html += `
-                <div class="card">
-                    <div class="card-header"><span class="card-id">${u.id}</span><span style="font-size:0.7rem;color:${isRealAdmin ? '#b8962e' : '#8b97a8'};">${u.role || 'user'}</span></div>
-                    <div class="card-detail"><strong>${u.fio}</strong></div>
-                    <div class="card-detail">${u.email}</div>
-                    <div class="card-detail"><strong>Пароль:</strong> <code style="background:#f0f2f5;padding:1px 4px;border-radius:4px;">${u.password || '—'}</code></div>
-                    <div class="card-detail"><strong>Баланс:</strong> ${wallet.balance} ₽</div>
-                    ${isBanned(u) ? `<div class="card-detail" style="color:#a14f4f;">🚫 Забанен: ${u.banReason}</div>` : ''}
-                    <div class="card-actions">
-                        ${!isRealAdmin && u.id !== '00000' ? `
-                            <button class="btn-sm gold" data-user-login="${u.id}">🔑 Войти как</button>
-                            <button class="btn-sm danger" data-user-ban="${u.id}">🚫 Забанить</button>
-                            ${isBanned(u) ? `<button class="btn-sm green" data-user-unban="${u.id}">🔓 Разбанить</button>` : ''}
-                        ` : ''}
-                    </div>
-                </div>
-            `;
-        });
-        html += '</div>';
-        return html;
-    }
-
-    function renderAdminSupport() {
-        if (!orders.supportTickets) orders.supportTickets = [];
-        const tickets = orders.supportTickets.filter(t => t.status !== 'resolved' || t.adminReply);
-        if (!tickets.length) return '<div class="empty-state">Нет обращений</div>';
-        let html = '<h3>💬 Обращения в поддержку</h3><div class="cards-grid">';
-        tickets.forEach((t, idx) => {
-            const user = getUser(t.userId);
-            html += `
-                <div class="card">
-                    <div class="card-header"><span class="card-id">${t.id}</span><span class="card-status status-${t.status === 'resolved' ? 'done' : 'new'}">${t.status === 'resolved' ? '✅' : '🆕'}</span></div>
-                    <div class="card-detail"><strong>От:</strong> ${user ? user.fio : t.userFio} (${t.userId})</div>
-                    <div class="card-detail"><strong>Проблема:</strong> ${t.problem}</div>
-                    <div class="card-detail"><strong>Срочность:</strong> ${t.urgency}</div>
-                    <div class="card-detail" style="font-size:0.7rem;">${t.time}</div>
-                    ${t.adminReply ? `<div class="card-detail" style="color:#b8962e;"><strong>Ответ:</strong> ${t.adminReply}</div>` : ''}
-                    <div class="card-actions">
-                        ${!t.adminReply ? `<button class="btn-sm gold" data-support-reply="${idx}">💬 Ответить</button>` : ''}
-                        <button class="btn-sm green" data-support-resolve="${idx}">✅</button>
-                    </div>
-                </div>
-            `;
-        });
-        html += '</div>';
-        return html;
-    }
-
-    function renderAdminHistory() {
-        if (!orders.subscriptions) orders.subscriptions = [];
-        const items = [...orders.subscriptions].reverse();
-        if (!items.length) return '<div class="empty-state">Нет истории</div>';
-        let html = '<h3>📋 История абонементов</h3><div class="cards-grid">';
-        items.forEach(s => {
-            const user = getUser(s.userId);
-            html += `
-                <div class="card">
-                    <div class="card-header"><span class="card-id">${s.code}</span><span class="card-status status-${s.status}">${statusText(s.status)}</span></div>
-                    <div class="card-detail"><strong>Пользователь:</strong> ${user ? user.fio : s.userFio}</div>
-                    <div class="card-detail"><strong>Услуги:</strong> ${s.services ? s.services.join(', ') : '—'}</div>
-                    <div class="card-detail"><strong>Действует до:</strong> ${s.validUntil}</div>
-                    <div class="card-detail" style="font-size:0.7rem;color:#8b97a8;">Создан: ${s.createdAt}</div>
-                    ${s.closeReason ? `<div class="card-detail" style="color:#a14f4f;"><strong>Закрыт:</strong> ${s.closeReason}</div>` : ''}
-                    ${s.closedAt ? `<div class="card-detail" style="color:#a14f4f;"><strong>Закрыт:</strong> ${s.closedAt}</div>` : ''}
-                </div>
-            `;
-        });
-        html += '</div>';
-        return html;
-    }
-
-    function bindAdminEvents(container) {
-        container.querySelectorAll('.admin-approve-btn').forEach(btn => {
-            if (btn) {
-                btn.removeEventListener('click', handleApprove);
-                btn.addEventListener('click', handleApprove);
-            }
-        });
-        container.querySelectorAll('.admin-reject-btn').forEach(btn => {
-            if (btn) {
-                btn.removeEventListener('click', handleReject);
-                btn.addEventListener('click', handleReject);
-            }
-        });
-        container.querySelectorAll('[data-sub-reply]').forEach(btn => {
-            if (btn) {
-                btn.addEventListener('click', function() {
-                    const idx = parseInt(this.dataset.subReply);
-                    document.getElementById('subReplyIndex').value = idx;
-                    openModal('modalSubscriptionReply');
-                });
-            }
-        });
-        container.querySelectorAll('[data-sub-reject]').forEach(btn => {
-            if (btn) {
-                btn.addEventListener('click', function() {
-                    const idx = parseInt(this.dataset.subReply);
-                    const reason = prompt('Причина отказа:');
-                    if (reason !== null && orders.subscriptions[idx]) {
-                        orders.subscriptions[idx].status = 'rejected';
-                        orders.subscriptions[idx].adminComment = 'Отклонено: ' + reason;
-                        saveAll().then(() => { renderAdmin(); showToast('❌ Заявка отклонена'); });
-                    }
-                });
-            }
-        });
-        container.querySelectorAll('[data-sub-close]').forEach(btn => {
-            if (btn) {
-                btn.addEventListener('click', function() {
-                    const code = this.dataset.subClose;
-                    const reason = prompt('Причина закрытия:');
-                    if (reason !== null) {
-                        const sub = orders.subscriptions.find(s => s.code === code);
-                        if (sub) {
-                            sub.status = 'closed';
-                            sub.closeReason = reason;
-                            sub.closedAt = now();
-                            saveAll().then(() => { renderAdmin(); showToast('🔒 Абонемент закрыт'); });
-                        }
-                    }
-                });
-            }
-        });
-        container.querySelectorAll('[data-user-ban]').forEach(btn => {
-            if (btn) {
-                btn.addEventListener('click', function() {
-                    const userId = this.dataset.userBan;
-                    const user = getUser(userId);
-                    if (user) {
-                        const reason = prompt('Причина бана:');
-                        if (reason !== null) {
-                            user.banned = true;
-                            user.banReason = reason;
-                            user.banExpiry = 'forever';
-                            saveAll().then(() => { renderAdmin(); showToast('🚫 Пользователь забанен'); });
-                        }
-                    }
-                });
-            }
-        });
-        container.querySelectorAll('[data-user-unban]').forEach(btn => {
-            if (btn) {
-                btn.addEventListener('click', function() {
-                    const userId = this.dataset.userUnban;
-                    const user = getUser(userId);
-                    if (user) {
-                        user.banned = false;
-                        user.banReason = '';
-                        user.banExpiry = null;
-                        saveAll().then(() => { renderAdmin(); showToast('🔓 Пользователь разбанен'); });
-                    }
-                });
-            }
-        });
-        // === ВХОД В ЧУЖОЙ АККАУНТ ===
-        container.querySelectorAll('[data-user-login]').forEach(btn => {
-            if (btn) {
-                btn.addEventListener('click', function() {
-                    const userId = this.dataset.userLogin;
-                    const user = getUser(userId);
-                    if (!user) { showToast('❌ Пользователь не найден'); return; }
-                    if (user.role === 'admin') { showToast('❌ Нельзя войти как админ'); return; }
-                    if (!realAdminUser) {
-                        realAdminUser = currentUser; // запоминаем админа
-                    }
-                    currentUser = user;
-                    sessionStorage.setItem('ad_session', JSON.stringify({ id: user.id }));
-                    showToast(`🔑 Вы вошли как ${user.fio}`);
-                    showMain();
-                });
-            }
-        });
-        container.querySelectorAll('[data-support-reply]').forEach(btn => {
-            if (btn) {
-                btn.addEventListener('click', function() {
-                    const idx = parseInt(this.dataset.supportReply);
-                    supportReplyTarget = idx;
-                    openModal('modalSupportReply');
-                });
-            }
-        });
-        container.querySelectorAll('[data-support-resolve]').forEach(btn => {
-            if (btn) {
-                btn.addEventListener('click', function() {
-                    const idx = parseInt(this.dataset.supportResolve);
-                    if (orders.supportTickets && orders.supportTickets[idx]) {
-                        orders.supportTickets[idx].status = 'resolved';
-                        saveAll().then(() => { renderAdmin(); showToast('✅ Обращение закрыто'); });
-                    }
-                });
-            }
-        });
-    }
-
-    async function handleApprove(e) {
-        const btn = e.currentTarget;
-        const orderId = btn.dataset.orderId;
-        const input = document.querySelector(`.admin-price-input[data-order-id="${orderId}"]`);
-        const price = parseFloat(input?.value);
-        if (isNaN(price) || price <= 0) { showToast('❌ Введите корректную цену'); return; }
-        let order = null;
-        for (const key in orders) {
-            if (Array.isArray(orders[key])) {
-                const found = orders[key].find(o => o.id === orderId);
-                if (found) { order = found; break; }
-            }
-        }
-        if (!order) { showToast('❌ Заказ не найден'); return; }
-        const wallet = getWallet(order.userId);
-        if (wallet.balance < price) {
-            order.status = 'rejected';
-            order.rejectReason = `Недостаточно средств (нужно ${price} ₽)`;
-            order.price = price;
-            await saveAll();
-            renderAdmin();
-            showToast(`❌ Отклонён: недостаточно средств`);
-            return;
-        }
-        wallet.balance -= price;
-        wallet.transactions.push({
-            id: 'txn_' + Date.now(),
-            type: 'payment',
-            amount: price,
-            description: `Оплата заказа ${orderId}`,
-            time: now()
-        });
-        order.status = 'approved';
-        order.price = price;
-        order.adminComment = 'Одобрено администратором';
-        await saveAll();
-        renderAdmin();
-        showToast('✅ Заказ одобрен и оплачен');
-    }
-
-    async function handleReject(e) {
-        const btn = e.currentTarget;
-        const orderId = btn.dataset.orderId;
-        const reason = prompt('Причина отказа:');
-        if (reason === null) return;
-        let order = null;
-        for (const key in orders) {
-            if (Array.isArray(orders[key])) {
-                const found = orders[key].find(o => o.id === orderId);
-                if (found) { order = found; break; }
-            }
-        }
-        if (!order) { showToast('❌ Заказ не найден'); return; }
-        order.status = 'rejected';
-        order.rejectReason = reason || 'Отклонено администратором';
-        await saveAll();
-        renderAdmin();
-        showToast('❌ Заказ отклонён');
-    }
-
-    // ===== ОТВЕТ НА ЗАЯВКУ АБОНЕМЕНТА =====
-    document.getElementById('formSubscriptionReply')?.addEventListener('submit', async function(e) {
-        e.preventDefault();
-        const idx = parseInt(document.getElementById('subReplyIndex').value);
-        const price = parseInt(document.getElementById('subReplyPrice').value);
-        const comment = document.getElementById('subReplyComment').value.trim();
-        const hours = parseInt(document.getElementById('subReplyHours').value) || 24;
-        if (!orders.subscriptions || !orders.subscriptions[idx]) { showToast('❌ Заявка не найдена'); return; }
-        const sub = orders.subscriptions[idx];
-        const user = getUser(sub.userId);
-        const wallet = getWallet(sub.userId);
-        if (wallet.balance < price) { showToast('❌ Недостаточно средств на кошельке'); return; }
-        wallet.balance -= price;
-        wallet.transactions.push({
-            id: 'txn_' + Date.now(),
-            type: 'subscription',
-            amount: price,
-            description: `Абонемент ${sub.code}`,
-            time: now()
-        });
-        sub.status = 'approved';
-        sub.price = price;
-        sub.adminComment = comment;
-        sub.replyHours = hours;
-        const expiryDate = new Date();
-        expiryDate.setDate(expiryDate.getDate() + sub.duration);
-        sub.validUntil = expiryDate.toLocaleString('ru-RU');
-        await saveAll();
-        renderAll();
-        showToast(`✅ Абонемент одобрен! Код будет выдан в течение ${hours} часов`);
-        closeModal('modalSubscriptionReply');
-        this.reset();
-    });
-
-    // ===== ОТВЕТ В ПОДДЕРЖКУ =====
-    document.getElementById('formSupportReply')?.addEventListener('submit', async function(e) {
-        e.preventDefault();
-        const reply = document.getElementById('supportReplyText').value.trim();
-        if (supportReplyTarget !== null && orders.supportTickets && orders.supportTickets[supportReplyTarget]) {
-            orders.supportTickets[supportReplyTarget].adminReply = reply;
-            orders.supportTickets[supportReplyTarget].status = 'resolved';
-            await saveAll();
-            showToast('✅ Ответ отправлен');
-            closeModal('modalSupportReply');
-            renderAdmin();
-        }
-    });
-
-    // ================================================================
-    // ОБРАБОТЧИКИ ФОРМ
-    // ================================================================
-    
-    // Еда
-    document.getElementById('formFood')?.addEventListener('submit', async function(e) {
-        e.preventDefault();
-        const dish = document.getElementById('foodDish').value.trim();
-        const room = document.getElementById('foodRoom').value.trim();
-        const qty = parseInt(document.getElementById('foodQty').value) || 1;
-        const sum = parseInt(document.getElementById('foodSum').value) || 0;
-        const promo = document.getElementById('foodPromo').value.trim();
-        if (!orders.food) orders.food = [];
-        let discount = null;
-        if (promo) discount = applyPromo(promo, currentUser.id, 'food');
-        orders.food.push({
-            id: genSid('FOOD'), userId: currentUser.id, userFio: currentUser.fio,
-            dish, room, qty, sum, status: 'pending', time: now(),
-            price: null, promoDiscount: discount || null
-        });
-        await saveAll();
-        renderAll();
-        showToast('✅ Заказ отправлен!');
-        closeModal('modalFood');
-        this.reset();
-    });
-
-    // Вакансия
-    document.getElementById('formVacancy')?.addEventListener('submit', async function(e) {
-        e.preventDefault();
-        const title = document.getElementById('vacancyTitle').value.trim();
-        const company = document.getElementById('vacancyCompany').value.trim();
-        const places = parseInt(document.getElementById('vacancyPlaces').value) || 1;
-        const timeFirst = parseInt(document.getElementById('workTimeFirst').value) || 1;
-        const desc = document.getElementById('vacancyDesc').value.trim();
-        const requirements = document.getElementById('vacancyRequirements').value.trim();
-        if (!orders.vacancies) orders.vacancies = [];
-        orders.vacancies.push({
-            id: genSid('VAC'), userId: currentUser.id, userFio: currentUser.fio,
-            title, company, places, timeFirst, desc, requirements,
-            status: 'active', time: now()
-        });
-        await saveAll();
-        renderAll();
-        showToast('✅ Вакансия создана!');
-        closeModal('modalVacancy');
-        this.reset();
-    });
-
-    // Отклик
-    document.getElementById('formApplication')?.addEventListener('submit', async function(e) {
-        e.preventDefault();
-        const vacancyId = document.getElementById('appVacancy').value.trim();
-        const info = document.getElementById('appInfo').value.trim();
-        const extras = Array.from(document.querySelectorAll('#formApplication .checkbox-group input:checked')).map(cb => cb.value);
-        if (!orders.applications) orders.applications = [];
-        orders.applications.push({
-            id: genSid('APP'), userId: currentUser.id, userFio: currentUser.fio,
-            vacancyId, info, extras, status: 'pending', time: now()
-        });
-        await saveAll();
-        renderAll();
-        showToast('✅ Отклик отправлен!');
-        closeModal('modalApplication');
-        this.reset();
-    });
-
-    window.openApplicationModal = function(vacancyId) {
-        document.getElementById('appVacancy').value = vacancyId;
-        openModal('modalApplication');
+// ================== ВИШ-ЛИСТ ==================
+function viewWishlist(s){
+  return `
+  <div class="row" style="margin-bottom:8px">
+    <button class="small secondary" id="btnBack" style="width:auto">← Назад</button>
+  </div>
+  <div id="wlWrap"><div class="muted">Загрузка…</div></div>`;
+}
+async function loadWishlist(s){
+  const id = state.params.id;
+  try{
+    const data = await getUserData(s.userId);
+    const l = data.wishlists.find(x=>x.wishlistId===id);
+    const wrap = $("wlWrap");
+    if(!l){ wrap.innerHTML='<div class="muted">Не найдено</div>'; return; }
+    mutateBin(BIN_DATA, obj=>{ normData(obj);
+      const u = obj.users[s.userId]; if(!u) return obj;
+      const wl=u.wishlists.find(x=>x.wishlistId===id);
+      if(wl) wl.lastViewedAt=nowISO(); return obj; }).catch(()=>{});
+    const items = (l.items||[]).filter(i=>!i.deleted);
+    wrap.innerHTML = `
+      <div class="card">
+        <h2>${esc(l.title)}</h2>
+        ${l.note?`<div class="muted">${esc(l.note)}</div>`:''}
+        <div class="muted">ID: ${esc(l.wishlistId)}</div>
+        <div class="muted">Изменён: ${fmtDate(l.updatedAt)} • Последний просмотр: ${fmtDate(l.lastViewedAt)}</div>
+        <button class="small secondary" id="btnShareHere">Поделиться</button>
+      </div>
+      <div class="card">
+        <h2>Добавить позицию</h2>
+        <select id="itemType">
+          <option value="item">Предмет</option>
+          <option value="wish">Пожелание</option>
+        </select>
+        <input id="itemTitle" placeholder="Наименование">
+        <div id="itemCatWrap"><input id="itemCategory" placeholder="Категория"></div>
+        <div id="itemArtWrap">
+          <input id="itemWb" placeholder="Артикул WB (необязательно)">
+          <input id="itemOz" placeholder="Артикул Ozon (необязательно)">
+        </div>
+        <input id="itemNote" placeholder="Пометка (необязательно)">
+        <button id="btnAddItem">Добавить</button>
+      </div>
+      <div class="card">
+        <h2>Позиции (${items.length})</h2>
+        <div>
+          ${items.length? items.map(i=>`
+            <div class="item-row ${i.done?'done':''}">
+              <div class="checkbox ${i.done?'checked':''}" data-done="${i.itemId}">${i.done?'✓':''}</div>
+              <div style="flex:1;min-width:0">
+                <div class="item-title">${esc(i.title)} <span class="badge">${i.type==="wish"?"пожелание":"предмет"}</span></div>
+                ${i.category?`<div class="item-meta">Категория: ${esc(i.category)}</div>`:''}
+                ${i.wbArticle?`<div class="item-meta">WB: ${esc(i.wbArticle)}</div>`:''}
+                ${i.ozonArticle?`<div class="item-meta">Ozon: ${esc(i.ozonArticle)}</div>`:''}
+                ${i.note?`<div class="item-meta">${esc(i.note)}</div>`:''}
+              </div>
+              <button class="small danger" data-rm="${i.itemId}" style="width:auto">✕</button>
+            </div>`).join("") : '<div class="muted">Пусто</div>'}
+        </div>
+      </div>`;
+    $("btnBack").onclick = ()=>go("home");
+    $("btnShareHere").onclick = ()=>go("share",{id});
+    $("itemType").onchange = ()=>{
+      const isItem = $("itemType").value==="item";
+      $("itemCatWrap").classList.toggle("hidden", !isItem);
+      $("itemArtWrap").classList.toggle("hidden", !isItem);
     };
-
-    // Уборка
-    document.getElementById('formCleaning')?.addEventListener('submit', async function(e) {
-        e.preventDefault();
-        const room = document.getElementById('cleanRoom').value.trim();
-        const date = document.getElementById('cleanDate').value;
-        const time = document.getElementById('cleanTime').value;
-        const minutes = parseInt(document.getElementById('cleanMinutes').value) || 10;
-        const count = parseInt(document.getElementById('cleanCount').value) || 1;
-        const promo = document.getElementById('cleanPromo').value.trim();
-        if (!orders.cleaning) orders.cleaning = [];
-        let discount = null;
-        if (promo) discount = applyPromo(promo, currentUser.id, 'cleaning');
-        orders.cleaning.push({
-            id: genSid('CLN'), userId: currentUser.id, userFio: currentUser.fio,
-            room, date, time, minutes, count,
-            status: 'pending', timeCreated: now(),
-            price: null, promoDiscount: discount || null
-        });
-        await saveAll();
-        renderAll();
-        showToast('✅ Заявка отправлена!');
-        closeModal('modalCleaning');
-        this.reset();
+    $("btnAddItem").onclick = async ()=>{
+      const type = $("itemType").value;
+      const title = $("itemTitle").value.trim();
+      if(!title) return toast("Введи наименование");
+      const item = { itemId:uid("it_"), type, title, category:"", wbArticle:"", ozonArticle:"", note:"", done:false, deleted:false, createdAt:nowISO() };
+      if(type==="item"){ item.category=$("itemCategory").value.trim(); item.wbArticle=$("itemWb").value.trim(); item.ozonArticle=$("itemOz").value.trim(); }
+      item.note = $("itemNote").value.trim();
+      await mutateBin(BIN_DATA, obj=>{ normData(obj);
+        const wl = obj.users[s.userId]?.wishlists.find(x=>x.wishlistId===id);
+        if(wl){ wl.items.push(item); wl.updatedAt = nowISO(); }
+        return obj;
+      });
+      await mutateBin(BIN_INDEX, obj=>{
+        obj.wishlists = obj.wishlists || [];
+        const w = obj.wishlists.find(x=>x.wishlistId===id); if(w) w.updatedAt=nowISO(); return obj;
+      });
+      loadWishlist(s);
+    };
+    wrap.querySelectorAll("[data-done]").forEach(el=>el.onclick=async()=>{
+      await mutateBin(BIN_DATA, obj=>{ normData(obj);
+        const wl=obj.users[s.userId]?.wishlists.find(x=>x.wishlistId===id);
+        const it=wl?.items.find(x=>x.itemId===el.dataset.done);
+        if(it){ it.done=!it.done; wl.updatedAt=nowISO(); } return obj; });
+      loadWishlist(s);
     });
-
-    // Массаж
-    document.getElementById('formMassage')?.addEventListener('submit', async function(e) {
-        e.preventDefault();
-        const room = document.getElementById('massageRoom').value.trim();
-        const type = document.getElementById('massageType').value;
-        const time = document.getElementById('massageTime').value;
-        const duration = parseInt(document.getElementById('massageDuration').value) || 60;
-        const count = parseInt(document.getElementById('massageCount').value) || 1;
-        const note = document.getElementById('massageNote').value.trim();
-        const promo = document.getElementById('massagePromo').value.trim();
-        const agree = document.getElementById('massageAgreement').checked;
-        if (!agree) { showToast('❌ Примите соглашение'); return; }
-        if (!orders.massage) orders.massage = [];
-        let discount = null;
-        if (promo) discount = applyPromo(promo, currentUser.id, 'massage');
-        orders.massage.push({
-            id: genSid('MSG'), userId: currentUser.id, userFio: currentUser.fio,
-            room, type, time, duration, count, note,
-            status: 'pending', timeCreated: now(),
-            price: null, promoDiscount: discount || null
-        });
-        await saveAll();
-        renderAll();
-        showToast('✅ Запись отправлена!');
-        closeModal('modalMassage');
-        this.reset();
-        document.getElementById('massageAgreement').checked = false;
-        document.getElementById('massageSubmitBtn').disabled = true;
+    wrap.querySelectorAll("[data-rm]").forEach(b=>b.onclick=async()=>{
+      await mutateBin(BIN_DATA, obj=>{ normData(obj);
+        const wl=obj.users[s.userId]?.wishlists.find(x=>x.wishlistId===id);
+        const it=wl?.items.find(x=>x.itemId===b.dataset.rm);
+        if(it){ it.deleted=true; wl.updatedAt=nowISO(); } return obj; });
+      loadWishlist(s);
     });
+  }catch(e){ if($("wlWrap")) $("wlWrap").innerHTML='<div class="muted">Ошибка: '+esc(e.message)+'</div>'; }
+}
+function bindWishlist(s){ loadWishlist(s); }
 
-    // Поддержка
-    document.getElementById('formSupportNew')?.addEventListener('submit', async function(e) {
-        e.preventDefault();
-        const problem = document.getElementById('supportProblem').value.trim();
-        const urgency = document.getElementById('supportUrgency').value;
-        if (!orders.supportTickets) orders.supportTickets = [];
-        orders.supportTickets.push({
-            id: genSid('SPT'), userId: currentUser.id, userFio: currentUser.fio,
-            problem, urgency, status: 'open', time: now(), adminReply: ''
-        });
-        await saveAll();
-        renderAll();
-        showToast('✅ Обращение отправлено!');
-        closeModal('modalSupportNew');
-        this.reset();
+// ================== ПОДЕЛИТЬСЯ ==================
+function viewShare(s){
+  return `
+  <div class="row" style="margin-bottom:8px">
+    <button class="small secondary" id="btnBack" style="width:auto">← Назад</button>
+  </div>
+  <div class="card">
+    <h2>Поделиться виш-листом</h2>
+    <input id="toUser" placeholder="Начни вводить ник получателя" autocomplete="off">
+    <div id="suggest" class="suggest hidden"></div>
+    <input id="comment" placeholder="Комментарий (необязательно)">
+    <label class="muted" style="display:block;margin-top:8px">Скрыть от получателя:</label>
+    <label><input type="checkbox" id="hideTitle" style="width:auto;margin-right:6px">Название</label>
+    <label><input type="checkbox" id="hideNote" style="width:auto;margin-right:6px">Пометку</label>
+    <label><input type="checkbox" id="hideCategory" style="width:auto;margin-right:6px">Категорию</label>
+    <label><input type="checkbox" id="hideArticles" style="width:auto;margin-right:6px">Артикулы</label>
+    <label style="display:block;margin-top:10px"><input type="checkbox" id="showNew" style="width:auto;margin-right:6px">Показывать новые позиции</label>
+    <label style="display:block"><input type="checkbox" id="showDone" style="width:auto;margin-right:6px">Показывать выполненные</label>
+    <button id="btnSend">Отправить</button>
+  </div>`;
+}
+function bindShare(s){
+  $("btnBack").onclick = ()=>go("home");
+  let selectedUser = null;
+  const allUsers = [];
+  (async ()=>{
+    try{
+      const users = (await apiGet(BIN_USERS)).users || [];
+      users.forEach(u=>{ if(u.userId!==s.userId) allUsers.push(u); });
+    }catch(e){ /* ignore */ }
+  })();
+
+  $("toUser").oninput = ()=>{
+    const q = $("toUser").value.trim().toLowerCase();
+    const box = $("suggest");
+    if(!q){ box.classList.add("hidden"); box.innerHTML=""; selectedUser=null; return; }
+    const found = allUsers.filter(u=>u.nickname.toLowerCase().includes(q)).slice(0,6);
+    if(!found.length){ box.classList.add("hidden"); box.innerHTML=""; return; }
+    box.innerHTML = found.map(u=>`<div data-uid="${esc(u.userId)}">${esc(u.nickname)} <span class="muted">${esc(u.userId)}</span></div>`).join("");
+    box.classList.remove("hidden");
+    box.querySelectorAll("[data-uid]").forEach(el=>el.onclick=()=>{
+      selectedUser = el.dataset.uid;
+      $("toUser").value = el.textContent.trim();
+      box.classList.add("hidden");
     });
+  };
 
-    // Пополнение баланса
-    document.getElementById('formTopUpRequest')?.addEventListener('submit', async function(e) {
-        e.preventDefault();
-        const amount = parseInt(document.getElementById('topUpAmount').value);
-        const message = document.getElementById('topUpMessage').value.trim();
-        if (!amount || amount < 1) { showToast('❌ Введите сумму'); return; }
-        if (!orders.supportTickets) orders.supportTickets = [];
-        orders.supportTickets.push({
-            id: genSid('TUP'), userId: currentUser.id, userFio: currentUser.fio,
-            problem: `Запрос на пополнение баланса на ${amount} ₽. ${message}`,
-            urgency: 'срочно', status: 'open', time: now(), adminReply: ''
-        });
-        await saveAll();
-        showToast('✅ Запрос отправлен администратору!');
-        closeModal('modalTopUpRequest');
-        this.reset();
+  $("btnSend").onclick = async ()=>{
+    let toUser = selectedUser;
+    if(!toUser){
+      const raw = $("toUser").value.trim();
+      const match = allUsers.find(u=>u.userId===raw || u.nickname.toLowerCase()===raw.toLowerCase());
+      if(match) toUser = match.userId;
+    }
+    if(!toUser) return toast("Выбери получателя");
+    const comment = $("comment").value.trim();
+    const hide = { title:$("hideTitle").checked, note:$("hideNote").checked,
+      category:$("hideCategory").checked, articles:$("hideArticles").checked };
+    const showNew = $("showNew").checked, showDone = $("showDone").checked;
+    const wlId = state.params.id;
+    try{
+      const dataAll = (await getDataRoot()).users;
+      const wl = (dataAll[s.userId]?.wishlists||[]).find(x=>x.wishlistId===wlId);
+      if(!wl) return toast("Виш-лист не найден");
+      const shareId = uid("sh_");
+      const snapshot = JSON.parse(JSON.stringify(wl));
+      const sentRecord = { shareId, wishlistId:wlId, toUserId:toUser, comment, hide, showNew, showDone, sentAt:nowISO(), snapshot };
+      await mutateBin(BIN_DATA, obj=>{ normData(obj);
+        obj.users[s.userId] = normUser(obj.users[s.userId] || {});
+        obj.users[s.userId].sentShares.push(sentRecord);
+        return obj;
+      });
+      await mutateBin(BIN_DATA, obj=>{ normData(obj);
+        obj.users[toUser] = normUser(obj.users[toUser] || {});
+        obj.users[toUser].receivedShares.push({ ...sentRecord, fromUserId:s.userId, fromNickname:s.nickname });
+        obj.users[toUser].notifications.push({ type:"share", shareId, fromNickname:s.nickname, wishlistTitle:wl.title, at:nowISO() });
+        return obj;
+      });
+      toast("Отправлено");
+      go("home");
+    }catch(e){ toast("Ошибка: "+e.message); }
+  };
+}
+
+// ================== ВХОДЯЩИЕ / ОТПРАВЛЕННЫЕ ==================
+function viewInbox(s){
+  return `
+  <div class="row" style="margin-bottom:8px">
+    <button class="small secondary" id="btnBack" style="width:auto">← Назад</button>
+  </div>
+  <div class="tabs">
+    <button id="tabRec" class="${state.params.tab==="received"?"active":""}">Полученные</button>
+    <button id="tabSent" class="${state.params.tab==="sent"?"active":""}">Отправленные</button>
+  </div>
+  <div id="inboxWrap"><div class="muted">Загрузка…</div></div>`;
+}
+async function loadInbox(s){
+  const tab = state.params.tab || "received";
+  try{
+    const d = await getUserData(s.userId);
+    const wrap = $("inboxWrap");
+    if(!wrap) return;
+    const list = tab==="received" ? d.receivedShares : d.sentShares;
+    if(!list.length){ wrap.innerHTML = '<div class="muted">Пусто</div>'; return; }
+    list.sort((a,b)=>(b.sentAt||"").localeCompare(a.sentAt||""));
+    wrap.innerHTML = list.map(sh=>{
+      const snap = sh.snapshot || {};
+      const items = (snap.items||[]).filter(i=> !i.deleted && (sh.showDone || !i.done));
+      return `<div class="card">
+        <div class="item-title">${sh.hide?.title ? "«название скрыто»" : esc(snap.title||"")}</div>
+        <div class="item-meta">${tab==="received"?("От: "+esc(sh.fromNickname||sh.fromUserId)):("Кому: "+esc(sh.toUserId))} • ${fmtDate(sh.sentAt)}</div>
+        ${sh.comment?`<div class="item-meta">💬 ${esc(sh.comment)}</div>`:''}
+        ${items.length? items.map(i=>`
+          <div class="item-row ${i.done?'done':''}">
+            <div style="flex:1">
+              <div class="item-title">${sh.hide?.title?"—":esc(i.title)}</div>
+              ${!sh.hide?.category && i.category?`<div class="item-meta">Категория: ${esc(i.category)}</div>`:''}
+              ${!sh.hide?.articles && i.wbArticle?`<div class="item-meta">WB: ${esc(i.wbArticle)}</div>`:''}
+              ${!sh.hide?.articles && i.ozonArticle?`<div class="item-meta">Ozon: ${esc(i.ozonArticle)}</div>`:''}
+              ${!sh.hide?.note && i.note?`<div class="item-meta">${esc(i.note)}</div>`:''}
+            </div>
+          </div>`).join("") : '<div class="muted">Позиции скрыты или пусты</div>'}
+      </div>`;
+    }).join("");
+    $("tabRec").onclick = ()=>go("inbox",{tab:"received"});
+    $("tabSent").onclick = ()=>go("inbox",{tab:"sent"});
+  }catch(e){ if($("inboxWrap")) $("inboxWrap").innerHTML='<div class="muted">Ошибка: '+esc(e.message)+'</div>'; }
+}
+function bindInbox(s){
+  $("btnBack").onclick = ()=>go("home");
+  loadInbox(s);
+}
+
+// ================== АДМИН ==================
+function viewAdmin(s){
+  return `
+  <div class="row" style="margin-bottom:8px">
+    <button class="small secondary" id="btnBack" style="width:auto">← Назад</button>
+  </div>
+  <h1>Админ-панель</h1>
+  <div id="adminWrap"><div class="muted">Загрузка…</div></div>`;
+}
+async function loadAdmin(s){
+  try{
+    const users = (await apiGet(BIN_USERS)).users || [];
+    const allData = (await getDataRoot()).users || {};
+    const wrap = $("adminWrap");
+    if(!wrap) return;
+    wrap.innerHTML = users.map(u=>{
+      const d = normUser(allData[u.userId] || {});
+      const lists = d.wishlists;
+      return `<div class="card">
+        <div class="item-title">${esc(u.nickname)} <span class="badge">${u.role}</span></div>
+        <div class="item-meta">ID: ${esc(u.userId)} • создан ${fmtDate(u.createdAt)}</div>
+        <div class="item-meta">Виш-листов: ${lists.length} • отправлено: ${d.sentShares.length} • получено: ${d.receivedShares.length}</div>
+        ${lists.map(l=>`
+          <div style="margin-top:6px;padding:6px;background:#f5f5f7;border-radius:8px">
+            <div class="item-title">${l.deleted?"🗑 ":""}${esc(l.title)}</div>
+            <div class="item-meta">${esc(l.wishlistId)} • позиций: ${(l.items||[]).filter(i=>!i.deleted).length}</div>
+          </div>`).join("")}
+      </div>`;
+    }).join("");
+  }catch(e){ if($("adminWrap")) $("adminWrap").innerHTML='<div class="muted">Ошибка: '+esc(e.message)+'</div>'; }
+}
+function bindAdmin(s){
+  $("btnBack").onclick = ()=>go("home");
+  loadAdmin(s);
+}
+
+// ================== СТАРТ ==================
+(async function init(){
+  try{
+    await mutateBin(BIN_DATA, obj=>{ normData(obj); return obj; });
+    await mutateBin(BIN_USERS, obj=>{
+      obj.users = obj.users || [];
+      if(!obj.users.some(u=>u.role==="admin")){
+        obj.users.push({ userId:uid("u_"), nickname:"Антон", password:"31441537", role:"admin", createdAt:nowISO() });
+      }
+      return obj;
     });
+  }catch(e){ console.warn("init:", e.message); }
 
-    // Посещение комнаты
-    document.getElementById('formRoomVisitRequest')?.addEventListener('submit', async function(e) {
-        e.preventDefault();
-        const purpose = document.getElementById('roomVisitPurpose').value.trim();
-        const date = document.getElementById('roomVisitDate').value;
-        const time = document.getElementById('roomVisitTime').value;
-        if (!purpose || !date || !time) return alert('Заполните все поля');
-        if (!orders.roomVisits) orders.roomVisits = [];
-        orders.roomVisits.push({
-            id: genSid('RV'), userId: currentUser.id, userFio: currentUser.fio,
-            purpose, date, time, status: 'pending',
-            adminComment: '', rejectReason: '', timeCreated: now()
-        });
-        await saveAll();
-        renderAll();
-        showToast('✅ Заявка отправлена!');
-        closeModal('modalRoomVisitRequest');
-        this.reset();
-    });
-
-    // ================================================================
-    // РЕНДЕРЫ
-    // ================================================================
-    function renderFood() {
-        const container = document.getElementById('foodContainer');
-        if (!container) return;
-        if (!orders.food) orders.food = [];
-        const items = orders.food.filter(o => o.userId === currentUser.id || currentUser.role === 'admin');
-        if (!items.length) { container.innerHTML = '<div class="empty-state">Нет заказов</div>'; return; }
-        container.innerHTML = items.map(o => `
-            <div class="card">
-                <div class="card-header"><span class="card-id">${o.id}</span><span class="card-status status-${statusClass(o.status)}">${statusText(o.status)}</span></div>
-                <div class="card-detail"><strong>Блюдо:</strong> ${o.dish}</div>
-                <div class="card-detail"><strong>Комната:</strong> ${o.room}</div>
-                <div class="card-detail"><strong>Кол-во:</strong> ${o.qty}</div>
-                <div class="card-detail"><strong>Сумма:</strong> ${o.sum || '—'} ₽</div>
-                ${o.promoDiscount ? `<div class="card-detail"><strong>Скидка:</strong> ${o.promoDiscount}%</div>` : ''}
-                <div class="card-detail" style="font-size:0.7rem;color:#8b97a8;">${o.time}</div>
-            </div>
-        `).join('');
+  // ---- АВТОВХОД ----
+  const s = getSession();
+  if(s){
+    try{
+      const users = (await apiGet(BIN_USERS)).users || [];
+      const u = users.find(x=>x.userId===s.userId);
+      if(u){
+        setSession({ userId:u.userId, nickname:u.nickname, role:u.role });
+        state.page = "home";
+      }else{
+        setSession(null);
+        state.page = "login";
+      }
+    }catch(e){
+      state.page = "home";
     }
-
-    function renderVacancies() {
-        const container = document.getElementById('workVacancies');
-        if (!container) return;
-        if (!orders.vacancies) orders.vacancies = [];
-        const items = orders.vacancies;
-        if (!items.length) { container.innerHTML = '<div class="empty-state">Нет вакансий</div>'; return; }
-        container.innerHTML = items.map(v => `
-            <div class="card">
-                <div class="card-header"><span class="card-id">${v.id}</span><span class="card-status status-${statusClass(v.status)}">${statusText(v.status)}</span></div>
-                <div class="card-detail"><strong>${v.title}</strong></div>
-                <div class="card-detail">Компания: ${v.company}</div>
-                <div class="card-detail">Мест: ${v.places}</div>
-                <div class="card-detail">Время висения: ${v.timeFirst || '—'} ч</div>
-                <div class="card-detail">${v.desc}</div>
-                <div class="card-detail" style="font-size:0.7rem;color:#8b97a8;">${v.time}</div>
-                <button class="btn-sm gold" onclick="openApplicationModal('${v.id}')">Откликнуться</button>
-            </div>
-        `).join('');
-    }
-
-    function renderApplications() {
-        const container = document.getElementById('workApplications');
-        if (!container) return;
-        if (!orders.applications) orders.applications = [];
-        const items = orders.applications.filter(a => a.userId === currentUser.id || currentUser.role === 'admin');
-        if (!items.length) { container.innerHTML = '<div class="empty-state">Нет откликов</div>'; return; }
-        container.innerHTML = items.map(a => `
-            <div class="card">
-                <div class="card-header"><span class="card-id">${a.id}</span><span class="card-status status-${statusClass(a.status)}">${statusText(a.status)}</span></div>
-                <div class="card-detail"><strong>Вакансия:</strong> ${a.vacancyId}</div>
-                <div class="card-detail">${a.info}</div>
-                <div class="card-detail" style="font-size:0.7rem;color:#8b97a8;">${a.time}</div>
-            </div>
-        `).join('');
-    }
-
-    function renderCleaning() {
-        const container = document.getElementById('cleaningContainer');
-        if (!container) return;
-        if (!orders.cleaning) orders.cleaning = [];
-        const items = orders.cleaning.filter(o => o.userId === currentUser.id || currentUser.role === 'admin');
-        if (!items.length) { container.innerHTML = '<div class="empty-state">Нет заявок</div>'; return; }
-        container.innerHTML = items.map(o => `
-            <div class="card">
-                <div class="card-header"><span class="card-id">${o.id}</span><span class="card-status status-${statusClass(o.status)}">${statusText(o.status)}</span></div>
-                <div class="card-detail"><strong>Комната:</strong> ${o.room}</div>
-                <div class="card-detail"><strong>Дата:</strong> ${o.date}</div>
-                <div class="card-detail"><strong>Время:</strong> ${o.time}</div>
-                <div class="card-detail"><strong>Время уборки:</strong> ${o.minutes} мин</div>
-                <div class="card-detail"><strong>Количество:</strong> ${o.count} раз</div>
-                ${o.promoDiscount ? `<div class="card-detail"><strong>Скидка:</strong> ${o.promoDiscount}%</div>` : ''}
-                <div class="card-detail" style="font-size:0.7rem;color:#8b97a8;">${o.timeCreated}</div>
-            </div>
-        `).join('');
-    }
-
-    function renderMassage() {
-        const container = document.getElementById('massageContainer');
-        if (!container) return;
-        if (!orders.massage) orders.massage = [];
-        const items = orders.massage.filter(o => o.userId === currentUser.id || currentUser.role === 'admin');
-        if (!items.length) { container.innerHTML = '<div class="empty-state">Нет записей</div>'; return; }
-        container.innerHTML = items.map(o => `
-            <div class="card">
-                <div class="card-header"><span class="card-id">${o.id}</span><span class="card-status status-${statusClass(o.status)}">${statusText(o.status)}</span></div>
-                <div class="card-detail"><strong>Комната:</strong> ${o.room}</div>
-                <div class="card-detail"><strong>Тип:</strong> ${o.type}</div>
-                <div class="card-detail"><strong>Время:</strong> ${o.time}</div>
-                <div class="card-detail"><strong>Длительность:</strong> ${o.duration} мин</div>
-                <div class="card-detail"><strong>Сеансов:</strong> ${o.count}</div>
-                <div class="card-detail"><strong>Пожелания:</strong> ${o.note || '—'}</div>
-                ${o.promoDiscount ? `<div class="card-detail"><strong>Скидка:</strong> ${o.promoDiscount}%</div>` : ''}
-                <div class="card-detail" style="font-size:0.7rem;color:#8b97a8;">${o.timeCreated}</div>
-            </div>
-        `).join('');
-    }
-
-    function renderSupport() {
-        const container = document.getElementById('supportContainer');
-        if (!container) return;
-        if (!orders.supportTickets) orders.supportTickets = [];
-        const items = orders.supportTickets.filter(t => t.userId === currentUser.id || currentUser.role === 'admin');
-        if (!items.length) { container.innerHTML = '<div class="empty-state">Нет обращений</div>'; return; }
-        container.innerHTML = items.map(t => `
-            <div class="card">
-                <div class="card-header"><span class="card-id">${t.id}</span><span class="card-status status-${t.status === 'resolved' ? 'done' : 'new'}">${t.status === 'resolved' ? '✅' : '🆕'}</span></div>
-                <div class="card-detail"><strong>Проблема:</strong> ${t.problem}</div>
-                <div class="card-detail"><strong>Срочность:</strong> ${t.urgency}</div>
-                <div class="card-detail" style="font-size:0.7rem;">${t.time}</div>
-                ${t.adminReply ? `<div class="card-detail" style="color:#b8962e;"><strong>Ответ:</strong> ${t.adminReply}</div>` : ''}
-            </div>
-        `).join('');
-    }
-
-    function renderProfile() {
-        const container = document.getElementById('profileContainer');
-        if (!container) return;
-        container.innerHTML = `
-            <div class="user-detail-card">
-                <div><strong>ФИО:</strong> ${currentUser.fio}</div>
-                <div><strong>Email:</strong> ${currentUser.email}</div>
-                <div><strong>Роль:</strong> ${currentUser.role}</div>
-                <div><strong>Статус:</strong> ${currentUser.status}</div>
-                <div><strong>ID:</strong> ${currentUser.id}</div>
-                <div><strong>Баланс:</strong> ${getWallet(currentUser.id).balance} ₽</div>
-            </div>
-        `;
-    }
-
-    function renderWallet() {
-        const container = document.getElementById('walletContainer');
-        if (!container) return;
-        const w = getWallet(currentUser.id);
-        container.innerHTML = `
-            <div class="wallet-balance">${w.balance} ₽</div>
-            <div><strong>Номер карты:</strong> ${w.cardNumber || 'Не выпущена'}</div>
-            ${w.blocked ? `<div style="color:#a14f4f;">🔒 Заблокирован: ${w.blockReason}</div>` : ''}
-            <div style="margin:1rem 0;">
-                <button class="btn" id="walletTopUpBtn">💰 Пополнить</button>
-                <button class="btn-sm" id="walletHistoryBtn">📜 История</button>
-            </div>
-            <div id="walletTransactions" style="display:none;max-height:200px;overflow-y:auto;">
-                ${w.transactions && w.transactions.length ? w.transactions.map(t => `
-                    <div style="border-bottom:1px solid #e2e8f0;padding:4px 0;font-size:.8rem;">
-                        <span>${t.time}</span> – <strong>${t.type === 'payment' ? '💳' : '💰'}</strong>
-                        ${t.amount} ₽ (${t.description})
-                    </div>
-                `).join('') : '<div class="empty-state">Нет транзакций</div>'}
-            </div>
-        `;
-        document.getElementById('walletTopUpBtn')?.addEventListener('click', () => openModal('modalTopUpRequest'));
-        document.getElementById('walletHistoryBtn')?.addEventListener('click', function() {
-            const div = document.getElementById('walletTransactions');
-            if (div) div.style.display = div.style.display === 'none' ? 'block' : 'none';
-        });
-    }
-
-    function renderBank() {
-        const container = document.getElementById('bankContainer');
-        if (!container) return;
-        const userCard = cards.find(c => c.userId === currentUser.id);
-        let html = `<h3>💳 Моя карта</h3>`;
-        if (userCard) {
-            html += `
-                <div class="card">
-                    <div><strong>Номер:</strong> ${userCard.cardNumber}</div>
-                    <div><strong>Выпущена:</strong> ${userCard.issued}</div>
-                    <div><strong>Статус:</strong> ${userCard.blocked ? '🔒 Заблокирована' : '✅ Активна'}</div>
-                    ${userCard.blocked ? `<div>Причина: ${userCard.blockReason}</div>` : ''}
-                    <div style="margin-top:.5rem;">
-                        ${!userCard.blocked ? `<button class="btn-sm danger" id="blockCardBtn">🔒 Заблокировать</button>` : `<button class="btn-sm green" id="unblockCardBtn">🔓 Разблокировать</button>`}
-                    </div>
-                </div>
-            `;
-        } else {
-            html += `<div class="empty-state">У вас нет карты. Выпустите новую.</div><button class="btn" id="issueCardBtn">➕ Выпустить карту</button>`;
-        }
-        container.innerHTML = html;
-        if (!userCard) {
-            document.getElementById('issueCardBtn')?.addEventListener('click', async function() {
-                let number = '';
-                for (let i = 0; i < 16; i++) { number += Math.floor(Math.random() * 10); if (i === 3 || i === 7 || i === 11) number += ' '; }
-                const card = { id: 'card_' + Date.now(), userId: currentUser.id, cardNumber: number, qrCode: '', issued: now(), blocked: false, blockReason: '', blockExpiry: null };
-                cards.push(card);
-                wallets[currentUser.id].cardNumber = number;
-                await saveAll();
-                showToast('✅ Карта выпущена!');
-                renderBank();
-            });
-        } else {
-            document.getElementById('blockCardBtn')?.addEventListener('click', function() {
-                const reason = prompt('Причина блокировки:');
-                if (reason !== null) {
-                    userCard.blocked = true;
-                    userCard.blockReason = reason;
-                    userCard.blockExpiry = 'forever';
-                    wallets[currentUser.id].blocked = true;
-                    wallets[currentUser.id].blockReason = reason;
-                    wallets[currentUser.id].blockExpiry = 'forever';
-                    saveAll().then(() => { showToast('🔒 Карта заблокирована'); renderBank(); });
-                }
-            });
-            document.getElementById('unblockCardBtn')?.addEventListener('click', async function() {
-                userCard.blocked = false;
-                userCard.blockReason = '';
-                userCard.blockExpiry = null;
-                wallets[currentUser.id].blocked = false;
-                wallets[currentUser.id].blockReason = '';
-                wallets[currentUser.id].blockExpiry = null;
-                await saveAll();
-                showToast('🔓 Карта разблокирована');
-                renderBank();
-            });
-        }
-    }
-
-    function renderRoomVisit() {
-        const container = document.getElementById('roomVisitContainer');
-        if (!container) return;
-        if (!orders.roomVisits) orders.roomVisits = [];
-        const items = orders.roomVisits.filter(v => v.userId === currentUser.id);
-        if (!items.length) { container.innerHTML = '<div class="empty-state">Нет заявок</div>'; return; }
-        container.innerHTML = items.map(v => `
-            <div class="card">
-                <div class="card-header">
-                    <span class="card-id">${v.id}</span>
-                    <span class="card-status status-${v.status === 'pending' ? 'pending' : v.status === 'approved' ? 'approved' : v.status === 'rejected' ? 'rejected' : 'done'}">${v.status === 'pending' ? '⏳ Ожидает' : v.status === 'approved' ? '✅ Одобрено' : v.status === 'rejected' ? '❌ Отклонено' : '✅ Завершено'}</span>
-                </div>
-                <div class="card-detail"><strong>Цель:</strong> ${v.purpose}</div>
-                <div class="card-detail"><strong>Дата:</strong> ${v.date}</div>
-                <div class="card-detail"><strong>Время:</strong> ${v.time}</div>
-                ${v.adminComment ? `<div class="card-detail" style="color:#b8962e;"><strong>Комментарий админа:</strong> ${v.adminComment}</div>` : ''}
-                ${v.rejectReason ? `<div class="card-detail" style="color:#a14f4f;"><strong>Причина отказа:</strong> ${v.rejectReason}</div>` : ''}
-                <div class="card-detail" style="font-size:0.7rem;color:#8b97a8;">${v.timeCreated}</div>
-            </div>
-        `).join('');
-    }
-
-    // ===== МЕССЕНДЖЕР =====
-    function renderMessenger() {
-        const container = document.getElementById('messengerChats');
-        if (!container) return;
-        const chatIds = Object.keys(chats).filter(id => chats[id].includes(currentUser.id));
-        const otherUsers = users.filter(u => u.id !== currentUser.id && u.id !== '00000');
-        let html = '<h3>Мои чаты</h3><div class="cards-grid">';
-        if (chatIds.length === 0) { html += '<div class="empty-state">Нет чатов</div>'; }
-        else {
-            chatIds.forEach(chatId => {
-                const partnerId = chats[chatId].find(id => id !== currentUser.id);
-                const partner = getUser(partnerId);
-                const lastMsg = messages[chatId] && messages[chatId].length ? messages[chatId][messages[chatId].length - 1] : null;
-                html += `
-                    <div class="card" data-chat="${chatId}">
-                        <div class="card-header"><span class="card-id">${partner ? partner.fio : 'Неизвестный'}</span><span style="font-size:.7rem;color:#8b97a8;">${lastMsg ? lastMsg.time : ''}</span></div>
-                        <div class="card-detail" style="font-size:.8rem;">${lastMsg ? (lastMsg.text || (lastMsg.fileType === 'image' ? '📷 Фото' : '📎 Файл')) : 'Нет сообщений'}</div>
-                    </div>
-                `;
-            });
-        }
-        html += '</div><h3>Начать новый чат</h3><div class="cards-grid">';
-        otherUsers.forEach(u => {
-            html += `
-                <div class="card" data-newchat="${u.id}">
-                    <div class="card-header"><span class="card-id">${u.fio}</span></div>
-                    <div class="card-detail">${u.email}</div>
-                    <button class="btn-sm gold">💬 Написать</button>
-                </div>
-            `;
-        });
-        html += '</div>';
-        container.innerHTML = html;
-        container.querySelectorAll('[data-chat]').forEach(el => {
-            if (el) {
-                el.addEventListener('click', function() { openChat(this.dataset.chat); });
-            }
-        });
-        container.querySelectorAll('[data-newchat]').forEach(el => {
-            if (el) {
-                el.addEventListener('click', function() {
-                    const userId = this.dataset.newchat;
-                    let existing = null;
-                    for (const [cid, participants] of Object.entries(chats)) {
-                        if (participants.includes(currentUser.id) && participants.includes(userId)) { existing = cid; break; }
-                    }
-                    if (existing) openChat(existing);
-                    else {
-                        const newId = 'chat_' + Date.now();
-                        chats[newId] = [currentUser.id, userId];
-                        messages[newId] = [];
-                        saveAll().then(() => openChat(newId));
-                    }
-                });
-            }
-        });
-    }
-
-    function openChat(chatId) {
-        currentChatId = chatId;
-        document.getElementById('messengerChats').style.display = 'none';
-        document.getElementById('messengerChatWindow').style.display = 'block';
-        renderMessages();
-    }
-
-    // === РЕНДЕР СООБЩЕНИЙ С КАРТИНКАМИ ===
-    function renderMessages() {
-        if (!currentChatId) return;
-        const msgs = messages[currentChatId] || [];
-        const participants = chats[currentChatId] || [];
-        const partnerId = participants.find(id => id !== currentUser.id);
-        const partner = getUser(partnerId);
-        document.getElementById('chatPartnerName').textContent = partner ? partner.fio : 'Собеседник';
-        const area = document.getElementById('messageArea');
-        if (!area) return;
-        area.innerHTML = msgs.map(m => {
-            let content = '';
-            if (m.file && m.fileType === 'image') {
-                content = `<img src="${m.file}" alt="фото" style="max-width:220px;max-height:220px;border-radius:12px;display:block;margin-bottom:4px;cursor:pointer;" onclick="window.open(this.src, '_blank')">`;
-                if (m.text) content += `<div>${m.text}</div>`;
-            } else if (m.file && m.fileType === 'audio') {
-                content = `<audio controls src="${m.file}" style="max-width:220px;display:block;margin-bottom:4px;"></audio>`;
-                if (m.text) content += `<div>${m.text}</div>`;
-            } else if (m.file && m.fileType === 'video') {
-                content = `<video controls src="${m.file}" style="max-width:220px;border-radius:12px;display:block;margin-bottom:4px;"></video>`;
-                if (m.text) content += `<div>${m.text}</div>`;
-            } else if (m.file) {
-                content = `<a href="${m.file}" download="${m.fileName || 'file'}" style="color:inherit;text-decoration:underline;">📎 ${m.fileName || 'Скачать файл'}</a>`;
-                if (m.text) content += `<div>${m.text}</div>`;
-            } else {
-                content = m.text || '';
-            }
-            return `
-                <div class="message ${m.userId === currentUser.id ? 'own' : 'other'}">
-                    <div class="bubble">${content}<span class="time">${m.time}</span></div>
-                </div>
-            `;
-        }).join('');
-        area.scrollTop = area.scrollHeight;
-    }
-
-    // ===== ИСТОРИЯ =====
-    function renderHistory() {
-        const container = document.getElementById('historyContainer');
-        if (!container) return;
-        let allOrders = [];
-        if (orders.food) orders.food.forEach(o => allOrders.push({ ...o, typeLabel: '🍕 Еда' }));
-        if (orders.cleaning) orders.cleaning.forEach(o => allOrders.push({ ...o, typeLabel: '🧹 Уборка' }));
-        if (orders.applications) orders.applications.forEach(o => allOrders.push({ ...o, typeLabel: '💼 Работа' }));
-        if (orders.massage) orders.massage.forEach(o => allOrders.push({ ...o, typeLabel: '💆 Массаж' }));
-        if (orders.roomVisits) orders.roomVisits.forEach(o => allOrders.push({ ...o, typeLabel: '🚪 Посещение' }));
-        if (orders.passes) orders.passes.forEach(o => allOrders.push({ ...o, typeLabel: '🎫 Пропуск' }));
-        if (orders.subscriptions) orders.subscriptions.forEach(o => allOrders.push({ ...o, typeLabel: '📅 Абонемент' }));
-        if (currentUser.role !== 'admin') allOrders = allOrders.filter(o => o.userId === currentUser.id);
-        const typeF = document.getElementById('historyTypeFilter')?.value || 'all';
-        const statF = document.getElementById('historyStatusFilter')?.value || 'all';
-        const search = document.getElementById('historySearch')?.value?.trim()?.toLowerCase() || '';
-        if (typeF !== 'all') allOrders = allOrders.filter(o => o.type === typeF);
-        if (statF !== 'all') allOrders = allOrders.filter(o => o.status === statF);
-        if (search) allOrders = allOrders.filter(o => o.id?.toLowerCase().includes(search));
-        allOrders.sort((a, b) => (a.time || a.timeCreated || a.createdAt || '').localeCompare(b.time || b.timeCreated || b.createdAt || '') * -1);
-        if (!allOrders.length) { container.innerHTML = '<div class="empty-state">Нет заказов</div>'; return; }
-        container.innerHTML = allOrders.map(o => `
-            <div class="card">
-                <div class="card-header"><span class="card-id">${o.id}</span><span class="card-status status-${statusClass(o.status)}">${statusText(o.status)}</span></div>
-                <div class="card-detail"><strong>Тип:</strong> ${o.typeLabel}</div>
-                ${currentUser.role === 'admin' ? `<div class="card-detail"><strong>Пользователь:</strong> ${o.userFio || 'Неизвестный'} (${o.userId})</div>` : ''}
-                ${o.dish ? `<div class="card-detail"><strong>Блюдо:</strong> ${o.dish}</div>` : ''}
-                ${o.room ? `<div class="card-detail"><strong>Комната:</strong> ${o.room}</div>` : ''}
-                ${o.qty ? `<div class="card-detail"><strong>Кол-во:</strong> ${o.qty}</div>` : ''}
-                ${o.sum ? `<div class="card-detail"><strong>Сумма:</strong> ${o.sum} ₽</div>` : ''}
-                ${o.minutes ? `<div class="card-detail"><strong>Время уборки:</strong> ${o.minutes} мин</div>` : ''}
-                ${o.count ? `<div class="card-detail"><strong>Количество:</strong> ${o.count}</div>` : ''}
-                ${o.type ? `<div class="card-detail"><strong>Тип массажа:</strong> ${o.type}</div>` : ''}
-                ${o.duration ? `<div class="card-detail"><strong>Длительность:</strong> ${o.duration} мин</div>` : ''}
-                ${o.services ? `<div class="card-detail"><strong>Услуги:</strong> ${o.services.join(', ')}</div>` : ''}
-                ${o.validUntil ? `<div class="card-detail"><strong>Действует до:</strong> ${o.validUntil}</div>` : ''}
-                ${o.price ? `<div class="card-detail"><strong>Цена:</strong> ${o.price} ₽</div>` : ''}
-                ${o.closeReason ? `<div class="card-detail" style="color:#a14f4f;"><strong>Закрыт:</strong> ${o.closeReason}</div>` : ''}
-                <div class="card-detail" style="font-size:0.7rem;color:#8b97a8;">${o.time || o.timeCreated || o.createdAt || ''}</div>
-            </div>
-        `).join('');
-    }
-
-    document.getElementById('historyTypeFilter')?.addEventListener('change', renderHistory);
-    document.getElementById('historyStatusFilter')?.addEventListener('change', renderHistory);
-    document.getElementById('historySearchBtn')?.addEventListener('click', renderHistory);
-    document.getElementById('historySearch')?.addEventListener('keyup', function(e) { if (e.key === 'Enter') renderHistory(); });
-
-    // ===== ОБЩИЙ РЕНДЕР =====
-    function renderAll() {
-        renderFood();
-        renderVacancies();
-        renderApplications();
-        renderCleaning();
-        renderMassage();
-        renderSupport();
-        renderPass();
-        renderSubscriptions();
-        renderProfile();
-        renderWallet();
-        renderBank();
-        renderRoomVisit();
-    }
-
-    // ===== ЗАПУСК =====
-    document.addEventListener('DOMContentLoaded', function() {
-        loadAll();
-    });
-
-    async function loadAll() {
-        try {
-            let uData = {}, oData = {};
-            try {
-                uData = await readBin(USERS_BIN_ID);
-                oData = await readBin(ORDERS_BIN_ID);
-            } catch(e) {
-                console.warn('⚠️ Ошибка загрузки из JSONBin:', e);
-                loadLocal();
-            }
-            if (uData.users) users = uData.users;
-            if (oData.orders) orders = oData.orders;
-            if (oData.wallets) wallets = oData.wallets;
-            if (oData.cards) cards = oData.cards;
-            if (oData.promoCodes) promoCodes = oData.promoCodes;
-            if (oData.chats) chats = oData.chats;
-            if (oData.messages) messages = oData.messages;
-            if (!orders.food) orders.food = [];
-            if (!orders.cleaning) orders.cleaning = [];
-            if (!orders.massage) orders.massage = [];
-            if (!orders.applications) orders.applications = [];
-            if (!orders.vacancies) orders.vacancies = [];
-            if (!orders.roomVisits) orders.roomVisits = [];
-            if (!orders.passes) orders.passes = [];
-            if (!orders.subscriptions) orders.subscriptions = [];
-            if (!orders.supportTickets) orders.supportTickets = [];
-            users.forEach(u => {
-                if (!wallets[u.id]) {
-                    wallets[u.id] = { balance: 0, cardNumber: '0000 0000 0000 0000', blocked: false, blockReason: '', blockExpiry: null, transactions: [] };
-                }
-            });
-            if (!users.some(u => u.id === '00000')) {
-                users.push({ id: '00000', fio: 'Администратор', email: 'admin@ad.systems', password: '31441537a', role: 'admin', status: 'Администратор', banned: false, banReason: '', banExpiry: null });
-                wallets['00000'] = { balance: 999999999, cardNumber: '0000 0000 0000 0000', blocked: false, blockReason: '', blockExpiry: null, transactions: [] };
-                await saveAll();
-            }
-            const session = sessionStorage.getItem('ad_session');
-            if (session) {
-                const p = JSON.parse(session);
-                const u = users.find(x => x.id === p.id);
-                if (u && !isBanned(u)) { currentUser = u; showMain(); return; }
-            }
-            if (!checkRemember()) showAuth();
-        } catch (e) {
-            console.error('Ошибка загрузки:', e);
-            showToast('❌ Ошибка загрузки данных');
-            showAuth();
-        }
-    }
-
+  }else{
+    state.page = "login";
+  }
+  render();
 })();
 </script>
 </body>
